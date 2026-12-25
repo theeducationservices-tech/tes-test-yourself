@@ -1,0 +1,65 @@
+{
+  "id": "cambridge-as-9609-t1-001",
+  "board": "Cambridge",
+  "level": "AS Level",
+  "subjectCode": "9609",
+  "subject": "Business",
+  "topic": "Topic 1: Business and its environment",
+  "questions": [
+    {
+      "question": "Which of the following is classified as a secondary sector business activity?",
+      "options": [
+        "A. Commercial fishing",
+        "B. Automobile manufacturing",
+        "C. Retail banking",
+        "D. Forestry"
+      ],
+      "answer": "B. Automobile manufacturing",
+      "explanation": "The secondary sector involves the transformation of raw materials into finished goods, such as manufacturing cars. Fishing and forestry are primary sector, while banking is tertiary."
+    },
+    {
+      "question": "What is the primary objective of a social enterprise?",
+      "options": [
+        "A. To maximise short-term profits for shareholders",
+        "B. To provide free goods and services funded exclusively by government",
+        "C. To achieve social, environmental, or humanitarian objectives alongside making a profit",
+        "D. To avoid paying corporate taxes through charitable status"
+      ],
+      "answer": "C. To achieve social, environmental, or humanitarian objectives alongside making a profit",
+      "explanation": "Social enterprises have primary social or environmental aims, and while they may generate a surplus (profit), this is reinvested into the business or community rather than solely maximizing shareholder returns."
+    },
+    {
+      "question": "Which business organisation form provides its owners with limited liability and sells shares to the general public?",
+      "options": [
+        "A. Sole trader",
+        "B. Partnership",
+        "C. Private limited company",
+        "D. Public limited company"
+      ],
+      "answer": "D. Public limited company",
+      "explanation": "A public limited company (Plc) can offer its shares for sale to the general public on a stock exchange and provides limited liability to its shareholders."
+    },
+    {
+      "question": "What is meant by the term 'opportunity cost'?",
+      "options": [
+        "A. The total financial cost of producing a good or service",
+        "B. The next best alternative foregone when making a decision",
+        "C. The monetary profit lost due to poor management decisions",
+        "D. The cost of borrowing money from a commercial bank"
+      ],
+      "answer": "B. The next best alternative foregone when making a decision",
+      "explanation": "Opportunity cost represents the benefits that could have been received by taking an alternative action."
+    },
+    {
+      "question": "How does PESTLE analysis assist strategic decision-making in a business?",
+      "options": [
+        "A. By evaluating the internal financial liquidity of the enterprise",
+        "B. By assessing external macro-environmental factors that may impact the business",
+        "C. By measuring the productivity levels of individual employees",
+        "D. By determining the optimal pricing strategy for a new product launch"
+      ],
+      "answer": "B. By assessing external macro-environmental factors that may impact the business",
+      "explanation": "PESTLE (Political, Economic, Social, Technological, Legal, and Environmental) is a framework used to analyze the external macro-environment in which a business operates."
+    }
+  ]
+}
