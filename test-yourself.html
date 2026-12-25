@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TES Test Yourself — Cambridge Examiner Studio</title>
+  <style>
+    :root {
+      --tes-navy: #00143D;
+      --tes-teal: #008E97;
+      --tes-gold: #FFC107;
+      --tes-bg: #F4F7FB;
+      --tes-card: #FFFFFF;
+      --tes-border: #D9E2EC;
+      --tes-text: #102A43;
+      --tes-muted: #486581;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--tes-bg);
+      color: var(--tes-text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--tes-navy), #0A2B6B);
+      color: #fff;
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--tes-gold);
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sub { margin: 0; color: #D9E2EC; font-size: 0.95rem; }
+    .card {
+      background: var(--tes-card);
+      border: 1px solid var(--tes-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 20, 61, 0.05);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--tes-navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--tes-border);
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .btn {
+      background: var(--tes-teal);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary { background: var(--tes-navy); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .q-meta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #E6F7F8;
+      color: var(--tes-navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .option-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--tes-border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .option-row input { width: auto; margin: 0; }
+    .status { font-size: 0.9rem; color: var(--tes-muted); margin-top: 8px; }
+    .report-box {
+      border-left: 5px solid var(--tes-teal);
+      background: #F8FCFD;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .grade-pill {
+      display: inline-block;
+      background: var(--tes-gold);
+      color: var(--tes-navy);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .resource-link { color: var(--tes-teal); font-weight: 700; text-decoration: none; }
+    .resource-link:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>TES Test Yourself</h1>
+      <p class="sub">Cambridge Examiner-Style Diagnostic Portal • Live JSON Shard Loader</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="candidateName">Student Name</label>
+          <input id="candidateName" type="text" placeholder="e.g., Ayesha Khan" />
+        </div>
+        <div>
+          <label for="candidateEmail">Student Email (optional)</label>
+          <input id="candidateEmail" type="email" placeholder="student@example.com" />
+        </div>
+        <div>
+          <label for="topicSelect">Select Topic Shard</label>
+          <select id="topicSelect">
+            <option value="">Loading manifest...</option>
+          </select>
+        </div>
+      </div>
+      <div class="status" id="manifestStatus">Fetching data/manifest.json...</div>
+    </section>
+
+    <section id="questionsContainer"></section>
+
+    <section class="card" id="submitCard">
+      <button class="btn" id="submitBtn" type="button" disabled>Submit &amp; Check Examiner Report</button>
+      <button class="btn secondary" id="reloadBtn" type="button">Reload Shard</button>
+      <div class="status" id="submitStatus"></div>
+    </section>
+
+    <section class="card hidden" id="reportCard"></section>
+  </main>
+
+  <iframe name="tes_sink" class="hidden"></iframe>
+  <form id="sheetsForm" method="POST" target="tes_sink" class="hidden">
+    <input type="hidden" name="payload" id="sheetsPayload" />
+  </form>
+
+  <script>
+    const GOOGLE_SHEETS_WEB_APP_URL = "";
+
+    let manifestTests = [];
+    let activeShard = null;
+
+    function normalizeQuestion(q, index) {
+      const options = Array.isArray(q.options) ? q.options : [];
+      let correctIndex = Number.isInteger(q.correctIndex) ? q.correctIndex : -1;
+      if (correctIndex < 0 && typeof q.answer === "string" && options.length) {
+        const idx = options.findIndex((o) => o.trim().toLowerCase() === q.answer.trim().toLowerCase());
+        if (idx >= 0) correctIndex = idx;
+        else if (/^[A-D]$/i.test(q.answer.trim())) {
+          correctIndex = q.answer.trim().toUpperCase().charCodeAt(0) - 65;
+        }
+      }
+      const type = q.type || (options.length ? "mcq" : "short");
+      return {
+        id: q.id || `q_${index + 1}`,
+        type,
+        topic: q.topic || activeShard?.topic || "",
+        ao: q.ao || (type === "mcq" ? "AO1" : type === "long" ? "AO1/AO2/AO3/AO4" : "AO1/AO2"),
+        marks: Number(q.marks) || (type === "mcq" ? 1 : type === "long" ? 16 : 4),
+        prompt: q.prompt || q.question || "",
+        options,
+        correctIndex,
+        keywords: Array.isArray(q.keywords) ? q.keywords : [],
+        rubric: Array.isArray(q.rubric) ? q.rubric : [],
+        explanation: q.explanation || "",
+        modelAnswer: q.modelAnswer || q.explanation || "",
+        resource: q.resource || {
+          title: "TES Revision Notes",
+          desc: "Free study guide on TES.",
+          url: "source-material.html"
+        }
+      };
+    }
+
+    async function loadManifest() {
+      const res = await fetch("data/manifest.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`Manifest HTTP ${res.status}`);
+      const data = await res.json();
+      manifestTests = (data.tests || []).filter((t) => t.status === "active");
+
+      const select = document.getElementById("topicSelect");
+      select.innerHTML = "";
+      if (!manifestTests.length) {
+        select.innerHTML = `<option value="">No active topics in manifest</option>`;
+        return;
+      }
+
+      manifestTests.forEach((t, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `${t.board} ${t.level} ${t.subjectCode} — ${t.topic}`;
+        select.appendChild(opt);
+      });
+
+      document.getElementById("manifestStatus").textContent =
+        `Loaded ${manifestTests.length} active topic shard(s) (updated ${data.updatedAt || "n/a"}).`;
+      await loadShardByIndex(0);
+    }
+
+    async function loadShardByIndex(index) {
+      const entry = manifestTests[index];
+      if (!entry) return;
+      document.getElementById("reportCard").classList.add("hidden");
+      document.getElementById("submitStatus").textContent = "";
+      document.getElementById("questionsContainer").innerHTML = `<div class="card">Loading ${entry.path}...</div>`;
+
+      const res = await fetch(entry.path, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Shard HTTP ${res.status} for ${entry.path}`);
+      const shard = await res.json();
+
+      activeShard = {
+        ...entry,
+        ...shard,
+        thresholds: shard.thresholds || { a: 0.72, b: 0.62, c: 0.52, d: 0.42, e: 0.32 }
+      };
+      activeShard.questions = (shard.questions || []).map(normalizeQuestion);
+      activeShard.totalMarks =
+        Number(shard.totalMarks) ||
+        activeShard.questions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+
+      renderQuestions();
+      document.getElementById("submitBtn").disabled = activeShard.questions.length === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      activeShard.questions.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="q-meta">Q${idx + 1} • ${q.type.toUpperCase()} • ${q.ao} • ${q.marks} mark(s)</span>
+          <div><strong>${escapeHtml(q.prompt)}</strong></div>
+          <div id="input_${idx}" style="margin-top:12px;"></div>
+        `;
+        container.appendChild(card);
+
+        const inputBox = card.querySelector(`#input_${idx}`);
+        if (q.type === "mcq" && q.options.length) {
+          q.options.forEach((opt, optIdx) => {
+            const label = document.createElement("label");
+            label.className = "option-row";
+            label.innerHTML = `
+              <input type="radio" name="q_${idx}" value="${optIdx}" />
+              <span>${String.fromCharCode(65 + optIdx)}. ${escapeHtml(opt)}</span>
+            `;
+            inputBox.appendChild(label);
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.id = `ans_${idx}`;
+          ta.placeholder = q.type === "long"
+            ? "Write structured AO1–AO4 points, context, analysis, and a balanced conclusion..."
+            : "Write a concise examiner-style answer...";
+          inputBox.appendChild(ta);
+        }
+      });
+    }
+
+    function scoreQuestion(q, idx) {
+      const maxMarks = Number(q.marks) || 1;
+      if (q.type === "mcq") {
+        const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const chosenIdx = chosen ? Number(chosen.value) : -1;
+        const awarded = chosenIdx === q.correctIndex ? maxMarks : 0;
+        return {
+          id: q.id,
+          ao: q.ao,
+          awarded,
+          maxMarks,
+          feedback: awarded === maxMarks
+            ? "Correct MCQ selection."
+            : `Expected ${String.fromCharCode(65 + Math.max(0, q.correctIndex))}. ${q.options[q.correctIndex] || ""}`
+        };
+      }
+
+      const text = (document.getElementById(`ans_${idx}`)?.value || "").toLowerCase();
+      if (!text.trim()) {
+        return { id: q.id, ao: q.ao, awarded: 0, maxMarks, feedback: "No response entered." };
+      }
+
+      const bands = q.type === "long" && q.rubric.length
+        ? q.rubric
+        : q.keywords.length
+          ? q.keywords
+          : [{ words: ["explain", "because", "therefore", "however"], marks: maxMarks }];
+
+      let awarded = 0;
+      const notes = [];
+      for (const band of bands) {
+        const words = Array.isArray(band.words) ? band.words : [];
+        const hits = words.filter((w) => text.includes(String(w).toLowerCase())).length;
+        const bandMax = Number(band.marks) || 0;
+        if (hits > 0 && bandMax > 0) {
+          const ratio = Math.min(1, hits / Math.max(1, Math.min(2, words.length)));
+          const pts = Math.round(bandMax * ratio * 10) / 10;
+          awarded += pts;
+          if (band.ao) notes.push(`${band.ao}: ${pts}/${bandMax}`);
+        }
+      }
+      awarded = Math.min(maxMarks, Math.round(awarded * 10) / 10);
+      return {
+        id: q.id,
+        ao: q.ao,
+        awarded,
+        maxMarks,
+        feedback: notes.length ? `Keyword/AO match (${notes.join(", ")})` : "Partial credit requires stronger syllabus terminology."
+      };
+    }
+
+    function computeGrade(ratio, thresholds) {
+      if (ratio >= thresholds.a) return "A";
+      if (ratio >= thresholds.b) return "B";
+      if (ratio >= thresholds.c) return "C";
+      if (ratio >= thresholds.d) return "D";
+      if (ratio >= thresholds.e) return "E";
+      return "U";
+    }
+
+    function submitAssessment() {
+      const results = activeShard.questions.map((q, idx) => scoreQuestion(q, idx));
+      const totalAwarded = Math.round(results.reduce((s, r) => s + r.awarded, 0) * 10) / 10;
+      const totalMax = Math.max(1, activeShard.totalMarks);
+      const ratio = totalAwarded / totalMax;
+      const grade = computeGrade(ratio, activeShard.thresholds);
+
+      const candidateName = document.getElementById("candidateName").value.trim() || "Anonymous Student";
+      const candidateEmail = document.getElementById("candidateEmail").value.trim();
+
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        candidateName,
+        candidateEmail,
+        shardId: activeShard.id,
+        subjectCode: activeShard.subjectCode,
+        topic: activeShard.topic,
+        score: totalAwarded,
+        totalMarks: totalMax,
+        percentage: Math.round(ratio * 100),
+        grade
+      };
+
+      const history = JSON.parse(localStorage.getItem("tes_assessments") || "[]");
+      history.unshift(payload);
+      localStorage.setItem("tes_assessments", JSON.stringify(history.slice(0, 50)));
+
+      if (GOOGLE_SHEETS_WEB_APP_URL) {
+        const form = document.getElementById("sheetsForm");
+        form.action = GOOGLE_SHEETS_WEB_APP_URL;
+        document.getElementById("sheetsPayload").value = JSON.stringify(payload);
+        form.submit();
+        document.getElementById("submitStatus").textContent = "Submitted to Google Sheets + saved locally.";
+      } else {
+        document.getElementById("submitStatus").textContent =
+          "Saved locally (set GOOGLE_SHEETS_WEB_APP_URL to post to Google Sheets).";
+      }
+
+      const reportCard = document.getElementById("reportCard");
+      const itemsHtml = activeShard.questions.map((q, i) => {
+        const r = results[i];
+        return `
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--tes-border);">
+            <strong>Q${i + 1} (${r.awarded}/${r.maxMarks} • ${q.ao})</strong>
+            <div class="status">${escapeHtml(r.feedback)}</div>
+            <div style="margin-top:6px;"><strong>Model Answer / Explanation:</strong> ${escapeHtml(q.modelAnswer || q.explanation)}</div>
+            <div style="margin-top:4px;">
+              <a class="resource-link" href="${escapeAttr(q.resource.url)}">Free Material: ${escapeHtml(q.resource.title)}</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      reportCard.innerHTML = `
+        <div class="report-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;">Examiner Report — ${escapeHtml(candidateName)}</h2>
+              <div class="status">${escapeHtml(activeShard.topic)} (${escapeHtml(activeShard.subjectCode)})</div>
+            </div>
+            <span class="grade-pill">Grade ${grade} • ${totalAwarded}/${totalMax} (${payload.percentage}%)</span>
+          </div>
+          ${itemsHtml}
+        </div>
+      `;
+      reportCard.classList.remove("hidden");
+      reportCard.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    document.getElementById("topicSelect").addEventListener("change", (e) => {
+      loadShardByIndex(Number(e.target.value)).catch((err) => {
+        document.getElementById("questionsContainer").innerHTML = `<div class="card">${escapeHtml(err.message)}</div>`;
+      });
+    });
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      const idx = Number(document.getElementById("topicSelect").value || 0);
+      loadShardByIndex(idx).catch((err) => {
+        document.getElementById("submitStatus").textContent = err.message;
+      });
+    });
+    document.getElementById("submitBtn").addEventListener("click", submitAssessment);
+
+    loadManifest().catch((err) => {
+      document.getElementById("manifestStatus").textContent = `Error: ${err.message}`;
+      document.getElementById("questionsContainer").innerHTML =
+        `<div class="card">Serve this folder over HTTP/HTTPS (e.g., GitHub Pages or Codespaces Live Server), not <code>file://</code>.</div>`;
+    });
+  </script>
+</body>
+</html>
