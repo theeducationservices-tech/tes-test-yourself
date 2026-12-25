@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "tests": [
+    {
+      "id": "9609-t1",
+      "board": "Cambridge",
+      "level": "AS Level",
+      "subjectCode": "9609",
+      "subject": "Business",
+      "topic": "Topic 1: Business and its environment",
+      "syllabusVersion": "2026-2028",
+      "status": "active",
+      "path": "data/9609/topic-1.json"
+    }
+  ]
+}
