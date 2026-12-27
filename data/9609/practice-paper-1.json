@@ -1,98 +1,135 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "paperKey": "CAIE:AS_A_LEVEL:9609:P1",
   "syllabus": "9609 (2026-2028)",
-  "title": "CAIE AS & A Level Business (9609) \u2014 Practice Paper 1",
+  "title": "AS & A Level Business (9609) — Paper 1: Business Concepts 1 (Variant A)",
   "duration": "1h 15m",
   "totalMarks": 40,
-  "mcqCount": 0,
-  "mcqMarks": 0,
-  "shortCount": 4,
-  "shortMarks": 5,
-  "longCount": 1,
-  "longMarks": 20,
-  "shortQ": [
-    {
-      "topic": "Business Objectives & Stakeholders",
-      "marks": 5,
-      "q": "Explain two reasons why an enterprise may revise its mission statement after expanding into international markets.",
-      "keywords": [
-        "stakeholder",
-        "alignment",
-        "international",
-        "strategy",
-        "culture",
-        "direction",
-        "objectives"
-      ],
-      "hint": "Reference stakeholder expectations, cross-border alignment, and strategic direction."
-    },
-    {
-      "topic": "Marketing Mix & Pricing",
-      "marks": 5,
-      "q": "Outline two factors a marketing manager should consider before adopting penetration pricing for a new product.",
-      "keywords": [
-        "elasticity",
-        "competitor",
-        "margin",
-        "volume",
-        "brand",
-        "cost",
-        "retaliation"
-      ],
-      "hint": "Cover price elasticity, unit-cost coverage, and competitor retaliation."
-    },
-    {
-      "topic": "Operations & Quality",
-      "marks": 5,
-      "q": "Explain two limitations of relying solely on final inspection to maintain product quality.",
-      "keywords": [
-        "waste",
-        "scrap",
-        "rework",
-        "cost",
-        "defect",
-        "prevent",
-        "customer"
-      ],
-      "hint": "Address post-production waste, higher unit costs, and late defect detection."
-    },
-    {
-      "topic": "Finance & Cash Flow",
-      "marks": 5,
-      "q": "Distinguish between working capital and profit for a manufacturing business.",
-      "keywords": [
-        "liquidity",
-        "cash",
-        "inventory",
-        "receivables",
-        "payables",
-        "accruals",
-        "solvency"
-      ],
-      "hint": "Contrast liquidity/timing (inflows vs outflows) with accounting revenue minus expenses."
-    }
-  ],
-  "longQ": [
-    {
-      "topic": "Strategic Decision-Making",
-      "marks": 20,
-      "q": "Evaluate whether a medium-sized firm should prioritise vertical integration or strategic alliances to secure its supply chain.",
-      "keywords": [
-        "integration",
-        "alliance",
-        "control",
-        "capital",
-        "risk",
-        "flexibility",
-        "however",
-        "depends",
-        "conclusion"
-      ],
-      "hint": "Structure AO1-AO4: define both routes, weigh capital/control trade-offs, and give a justified recommendation."
-    }
-  ],
   "fileName": "practice-paper-1.json",
   "repoPath": "data/9609/practice-paper-1.json",
-  "linkedSpecKey": "CAIE:AS_A_LEVEL:9609:P1"
+  "linkedSpecKey": "CAIE:AS_A_LEVEL:9609:P1",
+  "instructions": "Answer all four questions in Section A. Answer ONE question from Section B.",
+  "sectionA": {
+    "title": "Section A — Answer all questions",
+    "totalMarks": 20,
+    "questions": [
+      {
+        "number": 1,
+        "topic": "HRM & Organisational Structure",
+        "parts": [
+          {
+            "part": "a",
+            "marks": 2,
+            "q": "Define the term span of control.",
+            "keywords": ["subordinates", "employees", "directly", "manager", "supervisor", "report"],
+            "hint": "State the number of subordinates/employees directly supervised by one manager."
+          },
+          {
+            "part": "b",
+            "marks": 3,
+            "q": "Explain one benefit to a bakery of using employee training.",
+            "keywords": ["productivity", "quality", "mistakes", "safety", "motivation", "bakery", "skills"],
+            "hint": "Explain one clear benefit (e.g., fewer baking errors or higher output) linked to a bakery."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "topic": "Market Research & Segmentation",
+        "parts": [
+          {
+            "part": "a",
+            "marks": 2,
+            "q": "Define the term market segmentation.",
+            "keywords": ["sub-groups", "segments", "characteristics", "needs", "market", "divide"],
+            "hint": "Define dividing a market into distinct sub-groups of consumers with shared characteristics."
+          },
+          {
+            "part": "b",
+            "marks": 3,
+            "q": "Explain one reason why a local café might use primary market research before opening a second branch.",
+            "keywords": ["up-to-date", "specific", "location", "café", "surveys", "demand", "local"],
+            "hint": "Explain why first-hand local data fits a new café site rather than generic secondary data."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "topic": "Operations Management",
+        "parts": [
+          {
+            "part": "a",
+            "marks": 2,
+            "q": "Define the term economies of scale.",
+            "keywords": ["cost", "unit", "average", "output", "scale", "lower"],
+            "hint": "Define cost per unit / average cost advantages gained as output increases."
+          },
+          {
+            "part": "b",
+            "marks": 3,
+            "q": "Explain one advantage to a furniture manufacturer of using flow production.",
+            "keywords": ["unit cost", "speed", "continuous", "standardised", "furniture", "efficiency"],
+            "hint": "Connect continuous/standardised assembly to lower unit costs or higher output for furniture."
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "topic": "External Influences & Costs",
+        "marks": 5,
+        "q": "Analyse one possible effect on a small clothing retailer of an increase in the minimum wage.",
+        "keywords": ["labour cost", "wage", "profit", "margin", "prices", "staff", "retailer", "chain"],
+        "hint": "Build an analytical chain: higher wage bills -> lower margins or higher prices -> demand/staffing impact."
+      }
+    ]
+  },
+  "sectionB": {
+    "title": "Section B — Answer ONE question only",
+    "selectCount": 1,
+    "totalMarks": 20,
+    "options": [
+      {
+        "option": "Either",
+        "number": 5,
+        "topic": "Leadership & Strategy",
+        "parts": [
+          {
+            "part": "a",
+            "marks": 8,
+            "q": "Analyse two benefits to a business of using a democratic leadership style.",
+            "keywords": ["consultation", "motivation", "ideas", "morale", "retention", "decision", "chain"],
+            "hint": "Analyse two distinct benefits with developed chains of reasoning (AO1–AO3)."
+          },
+          {
+            "part": "b",
+            "marks": 12,
+            "q": "A chain of neighbourhood grocery stores is considering introducing online ordering and home delivery. Evaluate whether this is likely to be the most effective way for the chain to increase sales.",
+            "keywords": ["delivery", "cost", "convenience", "competitors", "margins", "however", "depends", "conclusion"],
+            "hint": "Weigh delivery costs/margins and convenience against alternatives (promotions, loyalty), ending with a justified judgement."
+          }
+        ]
+      },
+      {
+        "option": "Or",
+        "number": 6,
+        "topic": "Customer Service & Marketing",
+        "parts": [
+          {
+            "part": "a",
+            "marks": 8,
+            "q": "Analyse two advantages to a business of maintaining a high level of customer service.",
+            "keywords": ["loyalty", "repeat", "reputation", "word of mouth", "premium", "retention", "chain"],
+            "hint": "Analyse two distinct advantages with clear cause-and-effect chains (AO1–AO3)."
+          },
+          {
+            "part": "b",
+            "marks": 12,
+            "q": "A small manufacturer of reusable water bottles is considering lowering its prices to compete with larger brands. Evaluate whether reducing price is likely to be its best marketing decision.",
+            "keywords": ["price", "elasticity", "margin", "brand", "war", "differentiation", "however", "conclusion"],
+            "hint": "Evaluate price-cut risks (margin erosion, price wars, brand image) vs non-price competition and conclude."
+          }
+        ]
+      }
+    ]
+  }
 }
