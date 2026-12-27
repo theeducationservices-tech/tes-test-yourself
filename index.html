@@ -485,7 +485,7 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
-
+    let activeVariantAPaper = null;
     // Cascading Exam Board -> Levels -> Subjects (with exam codes & exact paper specs)
     // Each paper spec defines exact question counts (mcqCount, shortCount, longCount) and exact marks per question.
     const DEFAULT_PAPER_SPECS = {
@@ -586,24 +586,23 @@
           const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) continue;
           const json = await res.json();
-          if (json && json.specs && typeof json.specs === "object") {
-            loadedPaperSpecs = { ...DEFAULT_PAPER_SPECS, ...json.specs };
-            if (loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"]) {
-              loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"] = {
-                ...loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"],
-                mcqCount: 0,
-                mcqMarks: 0
-              };
-            }
-            if (json.banks && json.banks["CAIE:AS_A_LEVEL:9609:P1"]) {
-              const p1Bank = json.banks["CAIE:AS_A_LEVEL:9609:P1"];
-              if (Array.isArray(p1Bank.shortQ) && p1Bank.shortQ.length) PRACTICE_PAPER_1_9609.shortQ = p1Bank.shortQ;
-              if (Array.isArray(p1Bank.longQ) && p1Bank.longQ.length) PRACTICE_PAPER_1_9609.longQ = p1Bank.longQ;
-            }
-            populatePaperModes();
-            renderPaper("GitHub Sync");
-            return;
-          }
+         if (json.banks && json.banks["CAIE:AS_A_LEVEL:9609:P1"]) {
+  const p1Bank = json.banks["CAIE:AS_A_LEVEL:9609:P1"];
+  if (p1Bank.sectionA && p1Bank.sectionB) {
+    activeVariantAPaper = p1Bank;
+    const b = document.getElementById("boardSelect")?.value;
+    const l = document.getElementById("levelSelect")?.value;
+    const s = document.getElementById("subjectSelect")?.value;
+    const m = document.getElementById("paperModeSelect")?.value;
+    if (b === "cambridge" && l === "as_alevel" && s === "cam_9609" && m === "p1") {
+      renderVariantAPaper(p1Bank, "GitHub Banks Sync");
+      return;
+    }
+  } else if (!activeVariantAPaper) {
+    if (Array.isArray(p1Bank.shortQ) && p1Bank.shortQ.length) PRACTICE_PAPER_1_9609.shortQ = p1Bank.shortQ;
+    if (Array.isArray(p1Bank.longQ) && p1Bank.longQ.length) PRACTICE_PAPER_1_9609.longQ = p1Bank.longQ;
+  }
+}
         } catch (_) {
           // Offline file:// fallback remains active without error
         }
