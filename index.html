@@ -588,6 +588,13 @@
           const json = await res.json();
           if (json && json.specs && typeof json.specs === "object") {
             loadedPaperSpecs = { ...DEFAULT_PAPER_SPECS, ...json.specs };
+            if (loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"]) {
+              loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"] = {
+                ...loadedPaperSpecs["CAIE:AS_A_LEVEL:9609:P1"],
+                mcqCount: 0,
+                mcqMarks: 0
+              };
+            }
             if (json.banks && json.banks["CAIE:AS_A_LEVEL:9609:P1"]) {
               const p1Bank = json.banks["CAIE:AS_A_LEVEL:9609:P1"];
               if (Array.isArray(p1Bank.shortQ) && p1Bank.shortQ.length) PRACTICE_PAPER_1_9609.shortQ = p1Bank.shortQ;
@@ -1172,6 +1179,9 @@
         : [{ code: activeSpec.id.toUpperCase(), label: activeSpec.label, spec: activeSpec }];
 
       let generated = buildDomainQuestions(subjectObj.domain, subjectObj.name, boardLabel, levelLabel, rng);
+      const isASLevelP1 =
+        (levelKey === "as_alevel" || levelKey === "ial" || (activeSpec.paper === "P1" && subjectObj.id === "cam_9609")) &&
+        (activeSpec.paper === "P1" || activeSpec.id === "p1");
       const is9609P1 = subjectObj.id === "cam_9609" && (activeSpec.paper === "P1" || activeSpec.id === "p1");
       if (is9609P1) {
         generated = {
@@ -1188,7 +1198,20 @@
       let totalMarks = 0;
 
       paperDefs.forEach((pDef, pIdx) => {
-        const s = pDef.spec;
+        const baseSpec = pDef.spec;
+        const isP1NoMcq = (pDef.code === "P1" || pDef.code === "Paper 1" || baseSpec.id === "p1") &&
+          (levelKey === "as_alevel" || levelKey === "ial" || subjectObj.domain === "business");
+        const s = isP1NoMcq
+          ? {
+              ...baseSpec,
+              mcqCount: 0,
+              mcqMarks: 0,
+              shortCount: baseSpec.shortCount > 0 ? baseSpec.shortCount : (is9609P1 ? 4 : 2),
+              shortMarks: baseSpec.shortMarks > 0 ? baseSpec.shortMarks : 5,
+              longCount: baseSpec.longCount > 0 ? baseSpec.longCount : 1,
+              longMarks: baseSpec.longMarks > 0 ? baseSpec.longMarks : (is9609P1 ? 20 : 10)
+            }
+          : baseSpec;
         const mcqPool = seededShuffle(generated.mcqs, rng);
         const shortPool = seededShuffle(generated.shorts, rng);
         const longPool = seededShuffle(generated.longs, rng);
@@ -1577,10 +1600,10 @@ document.getElementById("seedDisplay").textContent = activeSeed;
         return;
       }
 
-      // Validate all MCQs answered
+      // Validate all MCQs answered (only when MCQs are present)
       for (const m of activePaper.mcqs) {
         if (!document.querySelector(`input[name="${m.id}"]:checked`)) {
-          showFormError("Please answer every Multiple Choice question in Section A before submitting.");
+          showFormError("Please answer every Multiple Choice question before submitting.");
           return;
         }
       }
