@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "generatedFor": "GitHub Pages / Test Yourself Examiner",
   "specs": {
     "CAIE:AS_A_LEVEL:9609:P1": {
@@ -9,209 +9,164 @@
       "code": "9609",
       "paper": "P1",
       "id": "p1",
-      "label": "Paper 1 \u2014 Business Concepts 1 (40m, 1h15m, No MCQs)",
+      "label": "Paper 1 — Business Concepts 1 (40m, 1h15m, Variant A)",
       "duration": "1h 15m",
       "officialMarks": 40,
       "papersInSession": 1,
-      "maxQuestions": 5,
       "hasCaseStudy": false,
       "mcqCount": 0,
       "mcqMarks": 0,
-      "shortCount": 4,
-      "shortMarks": 5,
-      "longCount": 1,
-      "longMarks": 20,
+      "sectionA": {
+        "totalMarks": 20,
+        "questions": [
+          { "number": 1, "parts": [{ "part": "a", "marks": 2 }, { "part": "b", "marks": 3 }] },
+          { "number": 2, "parts": [{ "part": "a", "marks": 2 }, { "part": "b", "marks": 3 }] },
+          { "number": 3, "parts": [{ "part": "a", "marks": 2 }, { "part": "b", "marks": 3 }] },
+          { "number": 4, "marks": 5 }
+        ]
+      },
+      "sectionB": {
+        "totalMarks": 20,
+        "selectCount": 1,
+        "options": [
+          { "option": "Either", "number": 5, "parts": [{ "part": "a", "marks": 8 }, { "part": "b", "marks": 12 }] },
+          { "option": "Or", "number": 6, "parts": [{ "part": "a", "marks": 8 }, { "part": "b", "marks": 12 }] }
+        ]
+      },
       "practicePaperFile": "./practice-paper-1.json",
       "altPracticePaperPaths": [
         "./data/9609/practice-paper-1.json",
         "./data/practice-paper-1.json",
         "./practice-paper-1.json"
-      ],
-      "formulas": [
-        "Contribution = Price - Variable Cost",
-        "Break-Even = Fixed Costs / Contribution",
-        "Market Share = (Brand Sales / Total Sales) \u00d7 100"
-      ],
-      "diagramSlots": [
-        "Org Chart",
-        "Product Life Cycle",
-        "Break-Even Sketch"
-      ]
-    },
-    "CAIE:AS_A_LEVEL:9609:P2": {
-      "key": "CAIE:AS_A_LEVEL:9609:P2",
-      "board": "CAIE",
-      "level": "as_alevel",
-      "code": "9609",
-      "paper": "P2",
-      "id": "p2",
-      "label": "Paper 2 \u2014 Business Concepts 2 (60m, 1h30m, No MCQs)",
-      "duration": "1h 30m",
-      "officialMarks": 60,
-      "papersInSession": 1,
-      "maxQuestions": 3,
-      "hasCaseStudy": true,
-      "mcqCount": 0,
-      "mcqMarks": 0,
-      "shortCount": 2,
-      "shortMarks": 10,
-      "longCount": 1,
-      "longMarks": 20,
-      "formulas": [
-        "Net Cash Flow = Inflows - Outflows",
-        "Gross Profit Margin = (Gross Profit / Revenue) \u00d7 100",
-        "Acid Test = (Current Assets - Inventory) / Current Liabilities"
-      ],
-      "diagramSlots": [
-        "Cash Flow Table",
-        "Demand/Supply Shift",
-        "Capacity Bar"
-      ]
-    },
-    "CAIE:AS_A_LEVEL:9609:P3": {
-      "key": "CAIE:AS_A_LEVEL:9609:P3",
-      "board": "CAIE",
-      "level": "as_alevel",
-      "code": "9609",
-      "paper": "P3",
-      "id": "p3",
-      "label": "Paper 3 \u2014 Decision-Making (60m, 1h45m, No MCQs)",
-      "duration": "1h 45m",
-      "officialMarks": 60,
-      "papersInSession": 1,
-      "maxQuestions": 3,
-      "hasCaseStudy": true,
-      "mcqCount": 0,
-      "mcqMarks": 0,
-      "shortCount": 2,
-      "shortMarks": 10,
-      "longCount": 1,
-      "longMarks": 20,
-      "formulas": [
-        "ROCE = (Operating Profit / Capital Employed) \u00d7 100",
-        "Gearing = (Non-Current Liabilities / Capital Employed) \u00d7 100",
-        "ARR = (Avg Annual Profit / Initial Outlay) \u00d7 100"
-      ],
-      "diagramSlots": [
-        "Critical Path Network",
-        "Decision Tree",
-        "Ansoff Matrix"
-      ]
-    },
-    "CAIE:AS_A_LEVEL:9609:P4": {
-      "key": "CAIE:AS_A_LEVEL:9609:P4",
-      "board": "CAIE",
-      "level": "as_alevel",
-      "code": "9609",
-      "paper": "P4",
-      "id": "p4",
-      "label": "Paper 4 \u2014 Business Strategy (40m, 1h15m, No MCQs)",
-      "duration": "1h 15m",
-      "officialMarks": 40,
-      "papersInSession": 1,
-      "maxQuestions": 2,
-      "hasCaseStudy": true,
-      "mcqCount": 0,
-      "mcqMarks": 0,
-      "shortCount": 0,
-      "shortMarks": 0,
-      "longCount": 2,
-      "longMarks": 20,
-      "formulas": [
-        "NPV = \u03a3 [CF_t / (1 + r)^t] - Initial Investment",
-        "Payback = Full Years + (Remaining / Next Year CF)"
-      ],
-      "diagramSlots": [
-        "SWOT / PEST Matrix",
-        "Porter's Five Forces",
-        "Force Field"
       ]
     }
   },
   "banks": {
     "CAIE:AS_A_LEVEL:9609:P1": {
       "sourceFile": "practice-paper-1.json",
-      "shortQ": [
-        {
-          "topic": "Business Objectives & Stakeholders",
-          "marks": 5,
-          "q": "Explain two reasons why an enterprise may revise its mission statement after expanding into international markets.",
-          "keywords": [
-            "stakeholder",
-            "alignment",
-            "international",
-            "strategy",
-            "culture",
-            "direction",
-            "objectives"
-          ],
-          "hint": "Reference stakeholder expectations, cross-border alignment, and strategic direction."
-        },
-        {
-          "topic": "Marketing Mix & Pricing",
-          "marks": 5,
-          "q": "Outline two factors a marketing manager should consider before adopting penetration pricing for a new product.",
-          "keywords": [
-            "elasticity",
-            "competitor",
-            "margin",
-            "volume",
-            "brand",
-            "cost",
-            "retaliation"
-          ],
-          "hint": "Cover price elasticity, unit-cost coverage, and competitor retaliation."
-        },
-        {
-          "topic": "Operations & Quality",
-          "marks": 5,
-          "q": "Explain two limitations of relying solely on final inspection to maintain product quality.",
-          "keywords": [
-            "waste",
-            "scrap",
-            "rework",
-            "cost",
-            "defect",
-            "prevent",
-            "customer"
-          ],
-          "hint": "Address post-production waste, higher unit costs, and late defect detection."
-        },
-        {
-          "topic": "Finance & Cash Flow",
-          "marks": 5,
-          "q": "Distinguish between working capital and profit for a manufacturing business.",
-          "keywords": [
-            "liquidity",
-            "cash",
-            "inventory",
-            "receivables",
-            "payables",
-            "accruals",
-            "solvency"
-          ],
-          "hint": "Contrast liquidity/timing (inflows vs outflows) with accounting revenue minus expenses."
-        }
-      ],
-      "longQ": [
-        {
-          "topic": "Strategic Decision-Making",
-          "marks": 20,
-          "q": "Evaluate whether a medium-sized firm should prioritise vertical integration or strategic alliances to secure its supply chain.",
-          "keywords": [
-            "integration",
-            "alliance",
-            "control",
-            "capital",
-            "risk",
-            "flexibility",
-            "however",
-            "depends",
-            "conclusion"
-          ],
-          "hint": "Structure AO1-AO4: define both routes, weigh capital/control trade-offs, and give a justified recommendation."
-        }
-      ]
+      "sectionA": {
+        "title": "Section A — Answer all questions",
+        "totalMarks": 20,
+        "questions": [
+          {
+            "number": 1,
+            "topic": "HRM & Organisational Structure",
+            "parts": [
+              {
+                "part": "a",
+                "marks": 2,
+                "q": "Define the term span of control.",
+                "keywords": ["subordinates", "employees", "directly", "manager", "supervisor", "report"],
+                "hint": "State the number of subordinates/employees directly supervised by one manager."
+              },
+              {
+                "part": "b",
+                "marks": 3,
+                "q": "Explain one benefit to a bakery of using employee training.",
+                "keywords": ["productivity", "quality", "mistakes", "safety", "motivation", "bakery", "skills"],
+                "hint": "Explain one clear benefit (e.g., fewer baking errors or higher output) linked to a bakery."
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "topic": "Market Research & Segmentation",
+            "parts": [
+              {
+                "part": "a",
+                "marks": 2,
+                "q": "Define the term market segmentation.",
+                "keywords": ["sub-groups", "segments", "characteristics", "needs", "market", "divide"],
+                "hint": "Define dividing a market into distinct sub-groups of consumers with shared characteristics."
+              },
+              {
+                "part": "b",
+                "marks": 3,
+                "q": "Explain one reason why a local café might use primary market research before opening a second branch.",
+                "keywords": ["up-to-date", "specific", "location", "café", "surveys", "demand", "local"],
+                "hint": "Explain why first-hand local data fits a new café site rather than generic secondary data."
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "topic": "Operations Management",
+            "parts": [
+              {
+                "part": "a",
+                "marks": 2,
+                "q": "Define the term economies of scale.",
+                "keywords": ["cost", "unit", "average", "output", "scale", "lower"],
+                "hint": "Define cost per unit / average cost advantages gained as output increases."
+              },
+              {
+                "part": "b",
+                "marks": 3,
+                "q": "Explain one advantage to a furniture manufacturer of using flow production.",
+                "keywords": ["unit cost", "speed", "continuous", "standardised", "furniture", "efficiency"],
+                "hint": "Connect continuous/standardised assembly to lower unit costs or higher output for furniture."
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "topic": "External Influences & Costs",
+            "marks": 5,
+            "q": "Analyse one possible effect on a small clothing retailer of an increase in the minimum wage.",
+            "keywords": ["labour cost", "wage", "profit", "margin", "prices", "staff", "retailer", "chain"],
+            "hint": "Build an analytical chain: higher wage bills -> lower margins or higher prices -> demand/staffing impact."
+          }
+        ]
+      },
+      "sectionB": {
+        "title": "Section B — Answer ONE question only",
+        "selectCount": 1,
+        "totalMarks": 20,
+        "options": [
+          {
+            "option": "Either",
+            "number": 5,
+            "topic": "Leadership & Strategy",
+            "parts": [
+              {
+                "part": "a",
+                "marks": 8,
+                "q": "Analyse two benefits to a business of using a democratic leadership style.",
+                "keywords": ["consultation", "motivation", "ideas", "morale", "retention", "decision", "chain"],
+                "hint": "Analyse two distinct benefits with developed chains of reasoning (AO1–AO3)."
+              },
+              {
+                "part": "b",
+                "marks": 12,
+                "q": "A chain of neighbourhood grocery stores is considering introducing online ordering and home delivery. Evaluate whether this is likely to be the most effective way for the chain to increase sales.",
+                "keywords": ["delivery", "cost", "convenience", "competitors", "margins", "however", "depends", "conclusion"],
+                "hint": "Weigh delivery costs/margins and convenience against alternatives (promotions, loyalty), ending with a justified judgement."
+              }
+            ]
+          },
+          {
+            "option": "Or",
+            "number": 6,
+            "topic": "Customer Service & Marketing",
+            "parts": [
+              {
+                "part": "a",
+                "marks": 8,
+                "q": "Analyse two advantages to a business of maintaining a high level of customer service.",
+                "keywords": ["loyalty", "repeat", "reputation", "word of mouth", "premium", "retention", "chain"],
+                "hint": "Analyse two distinct advantages with clear cause-and-effect chains (AO1–AO3)."
+              },
+              {
+                "part": "b",
+                "marks": 12,
+                "q": "A small manufacturer of reusable water bottles is considering lowering its prices to compete with larger brands. Evaluate whether reducing price is likely to be its best marketing decision.",
+                "keywords": ["price", "elasticity", "margin", "brand", "war", "differentiation", "however", "conclusion"],
+                "hint": "Evaluate price-cut risks (margin erosion, price wars, brand image) vs non-price competition and conclude."
+              }
+            ]
+          }
+        ]
+      }
     }
   }
 }
