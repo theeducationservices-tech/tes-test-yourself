@@ -1,0 +1,77 @@
+{
+  "code": "9609",
+  "paper": "P1",
+  "title": "Paper 1: Business Concepts 1 — Original Practice Paper (Variant A)",
+  "duration": "1h 15m",
+  "maxMarks": 40,
+  "officialPaper": false,
+  "sections": [
+    {
+      "section": "A",
+      "instruction": "Answer all four questions.",
+      "questions": [
+        {
+          "id": "1a", "marks": 2, "context": "Bakery",
+          "prompt": "Define the term span of control.",
+          "markScheme": "Number of employees directly supervised by one manager (2 clear, 1 partial)."
+        },
+        {
+          "id": "1b", "marks": 3, "context": "Bakery",
+          "prompt": "Explain one benefit to a bakery of using employee training.",
+          "markScheme": "Improves food-handling/baking skills, reducing mistakes/waste (1 benefit + up to 2 applied development)."
+        },
+        {
+          "id": "2a", "marks": 2, "context": "Café",
+          "prompt": "Define the term market segmentation.",
+          "markScheme": "Dividing a market into identifiable groups with similar characteristics/needs (2 clear, 1 partial)."
+        },
+        {
+          "id": "2b", "marks": 3, "context": "Café",
+          "prompt": "Explain one reason why a local café might use primary market research before opening a second branch.",
+          "markScheme": "First-hand evidence on demand/location/menu (1 reason + up to 2 applied development)."
+        },
+        {
+          "id": "3a", "marks": 2, "context": "Furniture manufacturer",
+          "prompt": "Define the term economies of scale.",
+          "markScheme": "Reductions in average unit costs from larger scale of production (2 clear, 1 partial)."
+        },
+        {
+          "id": "3b", "marks": 3, "context": "Furniture manufacturer",
+          "prompt": "Explain one advantage to a furniture manufacturer of using flow production.",
+          "markScheme": "Faster standardised output lowering average labour cost (1 advantage + up to 2 applied development)."
+        },
+        {
+          "id": "4", "marks": 5, "context": "Small clothing retailer",
+          "prompt": "Analyse one possible effect on a small clothing retailer of an increase in the minimum wage.",
+          "markScheme": "Higher payroll costs squeezing profit (or motivation/retention effect): AO1 1, AO2 up to 2, AO3 up to 2."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "instruction": "Answer ONE question only (Either 5 or 6).",
+      "questions": [
+        {
+          "id": "5a", "group": "5", "marks": 8, "context": "Grocery store chain",
+          "prompt": "Analyse two benefits to a business of using a democratic leadership style.",
+          "markScheme": "AO1 2, AO2 2, AO3 4 across two developed benefits."
+        },
+        {
+          "id": "5b", "group": "5", "marks": 12, "context": "Neighbourhood grocery stores",
+          "prompt": "Evaluate whether introducing online ordering and home delivery is likely to be the most effective way to increase sales.",
+          "markScheme": "AO1 2, AO2 2, AO3 2, AO4 6 (weigh costs, alternatives, contextual judgement)."
+        },
+        {
+          "id": "6a", "group": "6", "marks": 8, "context": "Reusable water bottle manufacturer",
+          "prompt": "Analyse two advantages to a business of maintaining a high level of customer service.",
+          "markScheme": "AO1 2, AO2 2, AO3 4 across two developed benefits."
+        },
+        {
+          "id": "6b", "group": "6", "marks": 12, "context": "Reusable water bottle manufacturer",
+          "prompt": "Evaluate whether lowering prices is likely to be its best marketing decision.",
+          "markScheme": "AO1 2, AO2 2, AO3 2, AO4 6 (weigh margins, differentiation, elasticity, judgement)."
+        }
+      ]
+    }
+  ]
+}

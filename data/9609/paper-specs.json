@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "board": "CAIE",
+  "level": "as_alevel",
+  "code": "9609",
+  "subject": "Business",
+  "syllabusVersion": "2026-2028 (v3, Oct 2026); 2029 update note included",
+  "specs": {
+    "CAIE:AS_A_LEVEL:9609:P1": {
+      "key": "CAIE:AS_A_LEVEL:9609:P1",
+      "board": "CAIE",
+      "level": "as_alevel",
+      "code": "9609",
+      "paper": "P1",
+      "id": "p1",
+      "label": "Paper 1 — Business Concepts 1",
+      "asLevel": true,
+      "durationMinutes": 75,
+      "duration": "1h 15m",
+      "officialMarks": 40,
+      "questionsProvided": 6,
+      "questionsAttempted": 5,
+      "maxMarksPerMainQuestion": 20,
+      "hasCaseStudy": false,
+      "format": "Short answers and essay",
+      "asWeightingPct": 40,
+      "aLevelWeightingPct": 20,
+      "sections": [
+        { "section": "A", "questions": ["Q1", "Q2", "Q3", "Q4"], "compulsory": true, "marksEach": 5, "totalMarks": 20 },
+        { "section": "B", "choices": ["Q5", "Q6"], "chooseCount": 1, "marksEach": 20, "totalMarks": 20 }
+      ]
+    },
+    "CAIE:AS_A_LEVEL:9609:P2": {
+      "key": "CAIE:AS_A_LEVEL:9609:P2",
+      "board": "CAIE",
+      "level": "as_alevel",
+      "code": "9609",
+      "paper": "P2",
+      "id": "p2",
+      "label": "Paper 2 — Business Concepts 2",
+      "asLevel": true,
+      "durationMinutes": 90,
+      "duration": "1h 30m",
+      "officialMarks": 60,
+      "questionsProvided": 2,
+      "questionsAttempted": 2,
+      "maxMarksPerMainQuestion": 30,
+      "hasCaseStudy": true,
+      "caseStudyNote": "Two short business scenarios with information and data",
+      "format": "Data response",
+      "asWeightingPct": 60,
+      "aLevelWeightingPct": 30,
+      "sections": [
+        { "question": "Q1", "label": "Scenario 1", "marks": 30 },
+        { "question": "Q2", "label": "Scenario 2", "marks": 30 }
+      ]
+    },
+    "CAIE:AS_A_LEVEL:9609:P3": {
+      "key": "CAIE:AS_A_LEVEL:9609:P3",
+      "board": "CAIE",
+      "level": "as_alevel",
+      "code": "9609",
+      "paper": "P3",
+      "id": "p3",
+      "label": "Paper 3 — Business Decision-Making",
+      "asLevel": false,
+      "durationMinutes": 105,
+      "duration": "1h 45m",
+      "officialMarks": 60,
+      "questionsProvided": 5,
+      "questionsAttempted": 5,
+      "maxMarksPerMainQuestion": 16,
+      "hasCaseStudy": true,
+      "caseStudyNote": "One detailed case study",
+      "format": "Case-study questions",
+      "asWeightingPct": null,
+      "aLevelWeightingPct": 30,
+      "questionMarks": [
+        { "question": "Q1", "marks": 8 },
+        { "question": "Q2", "marks": 8 },
+        { "question": "Q3", "marks": 16 },
+        { "question": "Q4", "marks": 16 },
+        { "question": "Q5", "marks": 12 }
+      ]
+    },
+    "CAIE:AS_A_LEVEL:9609:P4": {
+      "key": "CAIE:AS_A_LEVEL:9609:P4",
+      "board": "CAIE",
+      "level": "as_alevel",
+      "code": "9609",
+      "paper": "P4",
+      "id": "p4",
+      "label": "Paper 4 — Business Strategy",
+      "asLevel": false,
+      "durationMinutes": 75,
+      "duration": "1h 15m",
+      "officialMarks": 40,
+      "questionsProvided": 2,
+      "questionsAttempted": 2,
+      "maxMarksPerMainQuestion": 20,
+      "hasCaseStudy": true,
+      "caseStudyNote": "One detailed business case study (typically in a separate insert)",
+      "format": "Extended essays",
+      "asWeightingPct": null,
+      "aLevelWeightingPct": 20,
+      "questionMarks": [
+        { "question": "Q1", "marks": 20 },
+        { "question": "Q2", "marks": 20 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "code": "9609",
+  "syllabus": "2026-2028 (Version 3)",
+  "officialFormulaSheet": false,
+  "asLevel": {
+    "businessHrmMarketing": [
+      { "name": "Value added", "formula": "Sales revenue - cost of bought-in goods and services" },
+      { "name": "Market capitalisation", "formula": "Number of issued shares * market price per share" },
+      { "name": "Market share (%)", "formula": "(Business sales / total market sales) * 100" },
+      { "name": "Market growth (%)", "formula": "((Current market size - previous market size) / previous market size) * 100" },
+      { "name": "Sales growth (%)", "formula": "((Current sales - previous sales) / previous sales) * 100" },
+      { "name": "Labour turnover (%)", "formula": "(Employees leaving during period / average number employed) * 100" },
+      { "name": "Labour productivity", "formula": "Total output / number of workers (for the period)" },
+      { "name": "Time-rate pay", "formula": "Hours worked * hourly pay rate" },
+      { "name": "Piece-rate pay", "formula": "Units produced * pay per unit" },
+      { "name": "Commission", "formula": "Sales value * commission rate" }
+    ],
+    "operationsCashFlowCosts": [
+      { "name": "Capacity utilisation (%)", "formula": "(Actual output / maximum possible output) * 100" },
+      { "name": "Net cash flow", "formula": "Cash inflows - cash outflows" },
+      { "name": "Closing cash balance", "formula": "Opening cash balance + net cash flow" },
+      { "name": "Working capital", "formula": "Current assets - current liabilities" },
+      { "name": "Total variable cost", "formula": "Variable cost per unit * output" },
+      { "name": "Total cost", "formula": "Total fixed costs + total variable costs" },
+      { "name": "Average cost", "formula": "Total costs / output" },
+      { "name": "Revenue", "formula": "Selling price per unit * quantity sold" },
+      { "name": "Profit", "formula": "Total revenue - total costs" },
+      { "name": "Contribution per unit", "formula": "Selling price per unit - variable cost per unit" },
+      { "name": "Total contribution", "formula": "Total revenue - total variable costs" },
+      { "name": "Break-even output (units)", "formula": "Total fixed costs / contribution per unit" },
+      { "name": "Margin of safety (units)", "formula": "Actual output or sales - break-even output" },
+      { "name": "Profit from contribution", "formula": "Total contribution - fixed costs" },
+      { "name": "Budget variance", "formula": "Actual figure - budget figure" }
+    ]
+  },
+  "aLevelAdditional": {
+    "marketingAndOperations": [
+      { "name": "Price elasticity of demand (PED)", "formula": "% change in quantity demanded / % change in price" },
+      { "name": "Income elasticity of demand (YED)", "formula": "% change in quantity demanded / % change in income" },
+      { "name": "Promotional elasticity of demand", "formula": "% change in quantity demanded / % change in promotional expenditure" },
+      { "name": "Four-period moving average", "formula": "Sum of four consecutive period values / 4" },
+      { "name": "Total float (CPA)", "formula": "Latest finish - earliest start - activity duration" },
+      { "name": "Free float (CPA)", "formula": "Earliest start of next activity - earliest finish of current activity" },
+      { "name": "Expected value (decision tree)", "formula": "Sum of (probability * outcome)" }
+    ],
+    "investmentAppraisal": [
+      { "name": "Payback period", "formula": "Time until cumulative net cash inflows recover initial investment" },
+      { "name": "Accounting rate of return (ARR) (%)", "formula": "(Average annual profit / average investment) * 100" },
+      { "name": "Present value", "formula": "Future net cash flow * discount factor" },
+      { "name": "Net present value (NPV)", "formula": "Sum of discounted net cash flows - initial investment" }
+    ],
+    "financialStatementsAndRatios": [
+      { "name": "Gross profit", "formula": "Revenue - cost of sales" },
+      { "name": "Gross profit margin (%)", "formula": "(Gross profit / revenue) * 100" },
+      { "name": "Operating profit margin (%)", "formula": "(Profit from operations / revenue) * 100" },
+      { "name": "Return on capital employed (%)", "formula": "(Profit from operations / capital employed) * 100" },
+      { "name": "Capital employed", "formula": "Issued shares + reserves + non-current liabilities" },
+      { "name": "Current ratio", "formula": "Current assets / current liabilities" },
+      { "name": "Acid test ratio", "formula": "(Current assets - inventory) / current liabilities" },
+      { "name": "Trade receivables turnover (days)", "formula": "(Trade receivables / credit sales) * 365" },
+      { "name": "Trade payables turnover (days)", "formula": "(Trade payables / credit purchases) * 365" },
+      { "name": "Inventory turnover (times)", "formula": "Cost of sales / average inventory" },
+      { "name": "Gearing (%)", "formula": "(Non-current liabilities / capital employed) * 100" },
+      { "name": "Price/earnings (P/E) ratio", "formula": "Market price per share / earnings per share" },
+      { "name": "Dividend yield (%)", "formula": "(Dividend per share / market price per share) * 100" },
+      { "name": "Dividend cover", "formula": "Profit for the year / annual dividend" }
+    ]
+  }
+}
