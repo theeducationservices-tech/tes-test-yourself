@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "generatedFor": "GitHub Vault Metadata",
   "subfolders": {
     "9609-Business": [
@@ -7,17 +7,18 @@
         "name": "practice-paper-1.json",
         "path": "data/9609/practice-paper-1.json",
         "marks": 40,
-        "duration": "1h 15m"
+        "duration": "1h 15m",
+        "structure": "Section A: Q1-Q3 (2m+3m), Q4 (5m); Section B: Either Q5 or Q6 (8m+12m)"
       },
       {
         "name": "paper-specs.json",
         "path": "data/9609/paper-specs.json",
-        "papers": [
-          "P1",
-          "P2",
-          "P3",
-          "P4"
-        ]
+        "papers": ["P1"]
+      },
+      {
+        "name": "formulas.json",
+        "path": "data/9609/formulas.json",
+        "code": "9609"
       }
     ]
   }
