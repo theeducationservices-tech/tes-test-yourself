@@ -588,6 +588,11 @@
           const json = await res.json();
           if (json && json.specs && typeof json.specs === "object") {
             loadedPaperSpecs = { ...DEFAULT_PAPER_SPECS, ...json.specs };
+            if (json.banks && json.banks["CAIE:AS_A_LEVEL:9609:P1"]) {
+              const p1Bank = json.banks["CAIE:AS_A_LEVEL:9609:P1"];
+              if (Array.isArray(p1Bank.shortQ) && p1Bank.shortQ.length) PRACTICE_PAPER_1_9609.shortQ = p1Bank.shortQ;
+              if (Array.isArray(p1Bank.longQ) && p1Bank.longQ.length) PRACTICE_PAPER_1_9609.longQ = p1Bank.longQ;
+            }
             populatePaperModes();
             renderPaper("GitHub Sync");
             return;
@@ -818,6 +823,50 @@
     };
 
     // Domain-aware Paper 1 & Paper 2 banks + universal fallback generator
+    // Synchronized Practice Paper 1 (CAIE 9609) original exam-style bank
+    // Aligned with syllabus structure (Section A short-answer/concepts + Section B essay evaluation)
+    const PRACTICE_PAPER_1_9609 = {
+      shortQ: [
+        {
+          topic: "Business Objectives & Stakeholders",
+          marks: 5,
+          q: "Explain two reasons why an enterprise may revise its mission statement after expanding into international markets.",
+          keywords: ["stakeholder", "alignment", "international", "strategy", "culture", "direction", "objectives"],
+          hint: "Reference stakeholder expectations, cross-border alignment, and strategic direction."
+        },
+        {
+          topic: "Marketing Mix & Pricing",
+          marks: 5,
+          q: "Outline two factors a marketing manager should consider before adopting penetration pricing for a new product.",
+          keywords: ["elasticity", "competitor", "margin", "volume", "brand", "cost", "retaliation"],
+          hint: "Cover price elasticity, unit-cost coverage, and competitor retaliation."
+        },
+        {
+          topic: "Operations & Quality",
+          marks: 5,
+          q: "Explain two limitations of relying solely on final inspection to maintain product quality.",
+          keywords: ["waste", "scrap", "rework", "cost", "defect", "prevent", "customer"],
+          hint: "Address post-production waste, higher unit costs, and late defect detection."
+        },
+        {
+          topic: "Finance & Cash Flow",
+          marks: 5,
+          q: "Distinguish between working capital and profit for a manufacturing business.",
+          keywords: ["liquidity", "cash", "inventory", "receivables", "payables", "accruals", "solvency"],
+          hint: "Contrast liquidity/timing (inflows vs outflows) with accounting revenue minus expenses."
+        }
+      ],
+      longQ: [
+        {
+          topic: "Strategic Decision-Making",
+          marks: 20,
+          q: "Evaluate whether a medium-sized firm should prioritise vertical integration or strategic alliances to secure its supply chain.",
+          keywords: ["integration", "alliance", "control", "capital", "risk", "flexibility", "however", "depends", "conclusion"],
+          hint: "Structure AO1–AO4: define both routes, weigh capital/control trade-offs, and give a justified recommendation."
+        }
+      ]
+    };
+
     const DOMAIN_BANKS = {
       business: {
         mcq: [
@@ -1122,7 +1171,15 @@
           ]
         : [{ code: activeSpec.id.toUpperCase(), label: activeSpec.label, spec: activeSpec }];
 
-      const generated = buildDomainQuestions(subjectObj.domain, subjectObj.name, boardLabel, levelLabel, rng);
+      let generated = buildDomainQuestions(subjectObj.domain, subjectObj.name, boardLabel, levelLabel, rng);
+      const is9609P1 = subjectObj.id === "cam_9609" && (activeSpec.paper === "P1" || activeSpec.id === "p1");
+      if (is9609P1) {
+        generated = {
+          mcqs: [],
+          shorts: seededShuffle(PRACTICE_PAPER_1_9609.shortQ, rng).map((q, i) => ({ ...q, id: `p1_9609_s_${i}`, paper: "Paper 1" })),
+          longs: seededShuffle(PRACTICE_PAPER_1_9609.longQ, rng).map((q, i) => ({ ...q, id: `p1_9609_l_${i}`, paper: "Paper 1" }))
+        };
+      }
 
       const papersRendered = [];
       const allMcqs = [];
