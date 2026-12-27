@@ -3,437 +3,676 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TES Test Yourself — Cambridge Examiner Studio</title>
+  <title>Test Yourself — Cambridge AS Level Past Paper Examiner</title>
   <style>
     :root {
-      --tes-navy: #00143D; 
-      --tes-teal: #008E97;
-      --tes-gold: #FFC107;
-      --tes-bg: #F4F7FB;
+      /* TES Brand Palette */
+      --tes-dark: #004C5B;
+      --tes-teal: #37939B;
+      --tes-mint: #AFDAD3;
+      --tes-mint-soft: #E9F5F3;
+      --tes-midnight: #002E5D;
+      --tes-accent: #FD7037;
+      --tes-success: #2B8732;
+      --tes-danger: #E0003A;
+      --tes-bg: #F8F8F8;
       --tes-card: #FFFFFF;
-      --tes-border: #D9E2EC;
-      --tes-text: #102A43;
-      --tes-muted: #486581;
+      --tes-border: #D6D6D6;
+      --tes-text: #444444;
+      --tes-muted: #666666;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--tes-bg);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--tes-bg);
       color: var(--tes-text);
-      line-height: 1.5;
+      line-height: 1.6;
     }
+
+    /* Header Banner */
     header {
-      background: linear-gradient(135deg, var(--tes-navy), #0A2B6B);
-      color: #fff;
-      padding: 24px 20px;
-      border-bottom: 4px solid var(--tes-gold);
+      background: linear-gradient(135deg, var(--tes-dark) 0%, var(--tes-teal) 100%);
+      color: #FFFFFF;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 5px solid var(--tes-mint);
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 20px; }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; }
-    .sub { margin: 0; color: #D9E2EC; font-size: 0.95rem; }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-title h1 {
+      font-size: 1.85rem;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-title p {
+      font-size: 0.95rem;
+      color: var(--tes-mint);
+      margin-top: 0.25rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--tes-mint);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 1.8rem auto 4rem;
+      padding: 0 1rem;
+    }
+
     .card {
       background: var(--tes-card);
       border: 1px solid var(--tes-border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0, 20, 61, 0.05);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: var(--tes-navy); }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--tes-border);
+      border-top: 4px solid var(--tes-dark);
       border-radius: 8px;
-      font: inherit;
-      background: #fff;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 2px 8px rgba(0, 76, 91, 0.06);
     }
-    textarea { min-height: 96px; resize: vertical; }
-    .btn {
-      background: var(--tes-teal);
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
+
+    .card.section-b { border-top-color: var(--tes-teal); }
+    .card.section-c { border-top-color: var(--tes-midnight); }
+
+    .card h2 {
+      color: var(--tes-dark);
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .btn.secondary { background: var(--tes-navy); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .q-meta {
-      display: inline-block;
+
+    .marks-pill {
+      background: var(--tes-mint-soft);
+      color: var(--tes-dark);
+      border: 1px solid var(--tes-mint);
       font-size: 0.78rem;
       font-weight: 700;
-      background: #E6F7F8;
-      color: var(--tes-navy);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
     }
-    .option-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding: 8px 10px;
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--tes-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: var(--tes-dark);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
       border: 1px solid var(--tes-border);
-      border-radius: 8px;
-      margin-bottom: 8px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--tes-teal);
+      box-shadow: 0 0 0 3px rgba(55, 147, 155, 0.18);
+    }
+
+    .question-block {
+      padding: 1rem 0;
+      border-bottom: 1px dashed #E0E0E0;
+    }
+
+    .question-block:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .q-title {
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 0.6rem;
+    }
+
+    .q-topic {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--tes-teal);
+      background: var(--tes-mint-soft);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+      font-weight: 600;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 0.75rem;
+      margin: 0.35rem 0;
+      border: 1px solid #E4E4E4;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .options label:hover {
+      background: var(--tes-mint-soft);
+      border-color: var(--tes-teal);
+    }
+
+    textarea.short-ans { min-height: 95px; resize: vertical; }
+    textarea.long-ans { min-height: 170px; resize: vertical; }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    button.btn-primary {
+      background: var(--tes-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button.btn-primary:hover { background: var(--tes-teal); }
+    button.btn-primary:active { transform: scale(0.99); }
+
+    button.btn-secondary {
+      background: #FFFFFF;
+      color: var(--tes-dark);
+      border: 1px solid var(--tes-dark);
+      padding: 0.85rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .option-row input { width: auto; margin: 0; }
-    .status { font-size: 0.9rem; color: var(--tes-muted); margin-top: 8px; }
-    .report-box {
-      border-left: 5px solid var(--tes-teal);
-      background: #F8FCFD;
-      padding: 16px;
+
+    /* Results Dashboard */
+    #resultsSection { display: none; }
+
+    .result-hero {
+      background: linear-gradient(135deg, var(--tes-dark), var(--tes-midnight));
+      color: #FFFFFF;
       border-radius: 8px;
+      padding: 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
     }
-    .grade-pill {
-      display: inline-block;
-      background: var(--tes-gold);
-      color: var(--tes-navy);
+
+    .stat-box .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--tes-mint);
+    }
+
+    .stat-box .stat-val {
+      font-size: 2rem;
       font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
+      margin-top: 0.2rem;
     }
-    .resource-link { color: var(--tes-teal); font-weight: 700; text-decoration: none; }
-    .resource-link:hover { text-decoration: underline; }
-    .hidden { display: none; }
+
+    .grade-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--tes-mint);
+      color: var(--tes-dark);
+      font-size: 2rem;
+      font-weight: 900;
+      margin-top: 0.2rem;
+    }
+
+    .feedback-item {
+      border-left: 4px solid var(--tes-teal);
+      background: #FAFDFD;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.9rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .feedback-item.correct { border-left-color: var(--tes-success); }
+    .feedback-item.partial { border-left-color: var(--tes-accent); }
+    .feedback-item.wrong { border-left-color: var(--tes-danger); }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .resource-card {
+      border: 1px solid var(--tes-mint);
+      background: var(--tes-mint-soft);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .resource-card h4 { color: var(--tes-dark); margin-bottom: 0.3rem; }
+    .resource-card p { font-size: 0.86rem; color: var(--tes-text); margin-bottom: 0.6rem; }
+    .resource-card a {
+      display: inline-block;
+      color: var(--tes-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-bottom: 2px solid var(--tes-teal);
+    }
+
+    #sheetStatus {
+      font-size: 0.85rem;
+      margin-top: 0.6rem;
+      color: var(--tes-dark);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="wrap">
-      <h1>TES Test Yourself</h1>
-      <p class="sub">Cambridge Examiner-Style Diagnostic Portal • Live JSON Shard Loader</p>
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>Test Yourself</h1>
+        <p>Cambridge AS Level Past Paper Examiner &bull; Instant Marking &amp; Grade Thresholds</p>
+      </div>
+      <div class="badge">AS Level &bull; 30 Marks Total</div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="card">
-      <div class="grid">
-        <div>
-          <label for="candidateName">Student Name</label>
-          <input id="candidateName" type="text" placeholder="e.g., Ayesha Khan" />
+  <main>
+    <form id="examForm">
+      <!-- Candidate Info -->
+      <section class="card">
+        <h2>Candidate Information <span class="marks-pill">Required</span></h2>
+        <p class="section-desc">Your responses and examiner report will be logged to the linked Google Sheet.</p>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="studentName">Full Name</label>
+            <input type="text" id="studentName" required placeholder="e.g., Ayesha Khan" />
+          </div>
+          <div>
+            <label class="field-label" for="studentEmail">Email Address</label>
+            <input type="email" id="studentEmail" required placeholder="student@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="subject">Subject Paper</label>
+            <select id="subject">
+              <option value="AS Business (9609)">AS Level Business (9609)</option>
+              <option value="AS Computer Science (9618)">AS Level Computer Science (9618)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="series">Paper Series</label>
+            <select id="series">
+              <option value="June 2026 - Variant 12">June 2026 - Variant 12</option>
+              <option value="November 2025 - Variant 11">November 2025 - Variant 11</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="candidateEmail">Student Email (optional)</label>
-          <input id="candidateEmail" type="email" placeholder="student@example.com" />
+      </section>
+
+      <!-- Section A: MCQs -->
+      <section class="card">
+        <h2>Section A: Multiple Choice Questions <span class="marks-pill">10 Marks</span></h2>
+        <p class="section-desc">Select the single best answer for each question (2 marks each).</p>
+
+        <div class="question-block">
+          <div class="q-title">1. Which pricing method sets a low initial price to quickly gain market share? <span class="q-topic">Marketing Mix</span></div>
+          <div class="options">
+            <label><input type="radio" name="mcq1" value="A" required /> A. Price skimming</label>
+            <label><input type="radio" name="mcq1" value="B" /> B. Penetration pricing</label>
+            <label><input type="radio" name="mcq1" value="C" /> C. Cost-plus pricing</label>
+            <label><input type="radio" name="mcq1" value="D" /> D. Psychological pricing</label>
+          </div>
         </div>
-        <div>
-          <label for="topicSelect">Select Topic Shard</label>
-          <select id="topicSelect">
-            <option value="">Loading manifest...</option>
-          </select>
+
+        <div class="question-block">
+          <div class="q-title">2. In Computer Science, which CPU register holds the address of the next instruction to be fetched? <span class="q-topic">Processor Fundamentals</span></div>
+          <div class="options">
+            <label><input type="radio" name="mcq2" value="A" required /> A. CIR (Current Instruction Register)</label>
+            <label><input type="radio" name="mcq2" value="B" /> B. MAR (Memory Address Register)</label>
+            <label><input type="radio" name="mcq2" value="C" /> C. PC (Program Counter)</label>
+            <label><input type="radio" name="mcq2" value="D" /> D. ACC (Accumulator)</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="q-title">3. Which document shows a business's revenue and expenses over a specific period? <span class="q-topic">Finance &amp; Accounting</span></div>
+          <div class="options">
+            <label><input type="radio" name="mcq3" value="A" required /> A. Statement of financial position</label>
+            <label><input type="radio" name="mcq3" value="B" /> B. Statement of profit or loss</label>
+            <label><input type="radio" name="mcq3" value="C" /> C. Cash flow forecast</label>
+            <label><input type="radio" name="mcq3" value="D" /> D. Inventory ledger</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="q-title">4. Which number system is commonly used by programmers as a compact representation of binary? <span class="q-topic">Data Representation</span></div>
+          <div class="options">
+            <label><input type="radio" name="mcq4" value="A" required /> A. Denary</label>
+            <label><input type="radio" name="mcq4" value="B" /> B. Hexadecimal</label>
+            <label><input type="radio" name="mcq4" value="C" /> C. Octal-Decimal</label>
+            <label><input type="radio" name="mcq4" value="D" /> D. ASCII</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="q-title">5. What is the main purpose of Herzberg's two-factor theory? <span class="q-topic">People in Organisations</span></div>
+          <div class="options">
+            <label><input type="radio" name="mcq5" value="A" required /> A. Distinguishing hygiene factors from motivators</label>
+            <label><input type="radio" name="mcq5" value="B" /> B. Calculating labour turnover</label>
+            <label><input type="radio" name="mcq5" value="C" /> C. Setting autocratic leadership rules</label>
+            <label><input type="radio" name="mcq5" value="D" /> D. Measuring break-even output</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Short Answer -->
+      <section class="card section-b">
+        <h2>Section B: Short Answer Questions <span class="marks-pill">10 Marks</span></h2>
+        <p class="section-desc">Write concise, examiner-focused responses. Marks are awarded for key terms and application.</p>
+
+        <div class="question-block">
+          <div class="q-title">6. Explain two benefits of using a cash flow forecast for a start-up business. [5 marks] <span class="q-topic">Finance &amp; Accounting</span></div>
+          <textarea class="short-ans" id="short1" required placeholder="Mention liquidity, overdraft planning, identifying shortfalls, attracting investors..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <div class="q-title">7. Explain the difference between lossy and lossless compression, giving one suitable file type for each. [5 marks] <span class="q-topic">Data Representation</span></div>
+          <textarea class="short-ans" id="short2" required placeholder="Mention permanent vs reversible removal, file size reduction, JPEG/MP3 vs PNG/ZIP..."></textarea>
+        </div>
+      </section>
+
+      <!-- Section C: Long / Essay Question -->
+      <section class="card section-c">
+        <h2>Section C: Extended / Essay Question <span class="marks-pill">10 Marks</span></h2>
+        <p class="section-desc">Assessed on Cambridge Assessment Objectives: <strong>Knowledge (AO1)</strong>, <strong>Application (AO2)</strong>, <strong>Analysis (AO3)</strong>, and <strong>Evaluation (AO4)</strong>.</p>
+
+        <div class="question-block">
+          <div class="q-title">8. Evaluate whether a small tech retailer should invest heavily in automated stock control and online marketing rather than opening a second physical store. [10 marks] <span class="q-topic">Operations &amp; Marketing</span></div>
+          <textarea class="long-ans" id="long1" required placeholder="Structure your answer: define key concepts, weigh pros/cons of automation & online reach vs physical store presence, and conclude with a justified recommendation..."></textarea>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="reset" class="btn-secondary">Clear Form</button>
+        <button type="submit" class="btn-primary">Submit &amp; Check Like Cambridge Examiner</button>
+      </div>
+    </form>
+
+    <!-- Results Section -->
+    <section id="resultsSection">
+      <div class="result-hero">
+        <div class="stat-box">
+          <div class="stat-label">Raw Mark</div>
+          <div class="stat-val" id="rawScoreText">0 / 30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Raw %</div>
+          <div class="stat-val" id="pctText">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">AS Level Grade</div>
+          <div class="grade-circle" id="gradeText">U</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">PUM Band</div>
+          <div class="stat-val" style="font-size: 1.4rem; margin-top: 0.7rem;" id="pumText">&lt; 40</div>
         </div>
       </div>
-      <div class="status" id="manifestStatus">Fetching data/manifest.json...</div>
+
+      <div class="card">
+        <h2>Examiner's Mark Scheme Breakdown <span class="marks-pill" id="thresholdNote">Threshold Mode</span></h2>
+        <p class="section-desc">Cambridge AS Level grades are based on exam-series grade thresholds (not fixed 90/80/70 percentages). No A* exists at AS Level.</p>
+        <div id="feedbackContainer"></div>
+        <div id="sheetStatus"></div>
+      </div>
+
+      <div class="card section-b">
+        <h2>Recommended Free Study Material <span class="marks-pill">Matched to Your Topics</span></h2>
+        <p class="section-desc">Revise the topics where you lost marks using these curated free resources on our website:</p>
+        <div class="resource-grid" id="resourceContainer"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF Report</button>
+        <button type="button" class="btn-primary" onclick="location.reload()">Retake Assessment</button>
+      </div>
     </section>
-
-    <section id="questionsContainer"></section>
-
-    <section class="card" id="submitCard">
-      <button class="btn" id="submitBtn" type="button" disabled>Submit &amp; Check Examiner Report</button>
-      <button class="btn secondary" id="reloadBtn" type="button">Reload Shard</button>
-      <div class="status" id="submitStatus"></div>
-    </section>
-
-    <section class="card hidden" id="reportCard"></section>
   </main>
 
-  <iframe name="tes_sink" class="hidden"></iframe>
-  <form id="sheetsForm" method="POST" target="tes_sink" class="hidden">
-    <input type="hidden" name="payload" id="sheetsPayload" />
-  </form>
-
   <script>
-    const GOOGLE_SHEETS_WEB_APP_URL = "";
+    // Replace with your deployed Google Apps Script Web App URL
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
 
-    let manifestTests = [];
-    let activeShard = null;
+    // AS Level Sample Thresholds out of 30 (varies by paper/series)
+    const THRESHOLDS = { a: 22, b: 19, c: 16, d: 13, e: 10 };
 
-    function normalizeQuestion(q, index) {
-      const options = Array.isArray(q.options) ? q.options : [];
-      let correctIndex = Number.isInteger(q.correctIndex) ? q.correctIndex : -1;
-      if (correctIndex < 0 && typeof q.answer === "string" && options.length) {
-        const idx = options.findIndex((o) => o.trim().toLowerCase() === q.answer.trim().toLowerCase());
-        if (idx >= 0) correctIndex = idx;
-        else if (/^[A-D]$/i.test(q.answer.trim())) {
-          correctIndex = q.answer.trim().toUpperCase().charCodeAt(0) - 65;
-        }
+    const MCQ_KEY = {
+      mcq1: { ans: "B", topic: "Marketing Mix", exp: "Penetration pricing sets a low initial price to win market share quickly." },
+      mcq2: { ans: "C", topic: "Processor Fundamentals", exp: "The Program Counter (PC) holds the memory address of the next instruction." },
+      mcq3: { ans: "B", topic: "Finance & Accounting", exp: "The Statement of profit or loss records revenue and expenses over a period." },
+      mcq4: { ans: "B", topic: "Data Representation", exp: "Hexadecimal groups 4 binary bits per digit, making it compact for humans." },
+      mcq5: { ans: "A", topic: "People in Organisations", exp: "Herzberg separates hygiene factors (prevent dissatisfaction) from motivators." }
+    };
+
+    const FREE_MATERIALS = {
+      "Marketing Mix": {
+        title: "AS Business: Pricing & Promotion Notes",
+        desc: "Free summary sheet + past paper worked examples on penetration vs skimming.",
+        url: "#free-business-marketing"
+      },
+      "Processor Fundamentals": {
+        title: "AS CS 9618: CPU Registers & F-E Cycle",
+        desc: "Interactive diagram covering PC, MAR, MDR, CIR, and ACC.",
+        url: "#free-cs-cpu"
+      },
+      "Finance & Accounting": {
+        title: "AS Business: Cash Flow & Profit Statements",
+        desc: "Free practice templates and liquidity problem walkthroughs.",
+        url: "#free-business-finance"
+      },
+      "Data Representation": {
+        title: "AS CS 9618: Hexadecimal & Compression",
+        desc: "Step-by-step guide to lossy/lossless compression and binary conversion.",
+        url: "#free-cs-data"
+      },
+      "People in Organisations": {
+        title: "AS Business: Motivation Theories Pack",
+        desc: "Comparison chart of Taylor, Maslow, and Herzberg with exam tips.",
+        url: "#free-business-hr"
+      },
+      "Operations & Marketing": {
+        title: "Essay Writing Masterclass (AO1–AO4)",
+        desc: "How to earn full evaluation marks on 10- and 12-mark Cambridge questions.",
+        url: "#free-essay-guide"
       }
-      const type = q.type || (options.length ? "mcq" : "short");
-      return {
-        id: q.id || `q_${index + 1}`,
-        type,
-        topic: q.topic || activeShard?.topic || "",
-        ao: q.ao || (type === "mcq" ? "AO1" : type === "long" ? "AO1/AO2/AO3/AO4" : "AO1/AO2"),
-        marks: Number(q.marks) || (type === "mcq" ? 1 : type === "long" ? 16 : 4),
-        prompt: q.prompt || q.question || "",
-        options,
-        correctIndex,
-        keywords: Array.isArray(q.keywords) ? q.keywords : [],
-        rubric: Array.isArray(q.rubric) ? q.rubric : [],
-        explanation: q.explanation || "",
-        modelAnswer: q.modelAnswer || q.explanation || "",
-        resource: q.resource || {
-          title: "TES Revision Notes",
-          desc: "Free study guide on TES.",
-          url: "source-material.html"
-        }
-      };
+    };
+
+    function scoreByKeywords(text, keywords, maxMarks) {
+      const lower = text.toLowerCase();
+      let hits = 0;
+      keywords.forEach(k => { if (lower.includes(k)) hits++; });
+      const ratio = Math.min(1, hits / Math.max(2, Math.ceil(keywords.length * 0.55)));
+      return { score: Math.round(ratio * maxMarks), hits };
     }
 
-    async function loadManifest() {
-      const res = await fetch("data/manifest.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`Manifest HTTP ${res.status}`);
-      const data = await res.json();
-      manifestTests = (data.tests || []).filter((t) => t.status === "active");
+    function getCambridgeGrade(raw) {
+      if (raw >= THRESHOLDS.a) return { grade: "a", pum: "80–100" };
+      if (raw >= THRESHOLDS.b) return { grade: "b", pum: "70–79" };
+      if (raw >= THRESHOLDS.c) return { grade: "c", pum: "60–69" };
+      if (raw >= THRESHOLDS.d) return { grade: "d", pum: "50–59" };
+      if (raw >= THRESHOLDS.e) return { grade: "e", pum: "40–49" };
+      return { grade: "U", pum: "< 40" };
+    }
 
-      const select = document.getElementById("topicSelect");
-      select.innerHTML = "";
-      if (!manifestTests.length) {
-        select.innerHTML = `<option value="">No active topics in manifest</option>`;
-        return;
-      }
+    document.getElementById("examForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-      manifestTests.forEach((t, i) => {
-        const opt = document.createElement("option");
-        opt.value = String(i);
-        opt.textContent = `${t.board} ${t.level} ${t.subjectCode} — ${t.topic}`;
-        select.appendChild(opt);
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentEmail = document.getElementById("studentEmail").value.trim();
+      const subject = document.getElementById("subject").value;
+      const series = document.getElementById("series").value;
+
+      let totalScore = 0;
+      const weakTopics = new Set();
+      const feedbackHTML = [];
+
+      // Score Section A (MCQs)
+      Object.keys(MCQ_KEY).forEach((key, idx) => {
+        const selected = document.querySelector(`input[name="${key}"]:checked`).value;
+        const item = MCQ_KEY[key];
+        const isCorrect = selected === item.ans;
+        if (isCorrect) totalScore += 2;
+        else weakTopics.add(item.topic);
+
+        feedbackHTML.push(`
+          <div class="feedback-item ${isCorrect ? 'correct' : 'wrong'}">
+            <strong>Q${idx + 1} (${item.topic}):</strong> ${isCorrect ? '2 / 2 marks' : '0 / 2 marks'}
+            &mdash; Your answer: <b>${selected}</b>, Correct: <b>${item.ans}</b><br/>
+            <small>${item.exp}</small>
+          </div>
+        `);
       });
 
-      document.getElementById("manifestStatus").textContent =
-        `Loaded ${manifestTests.length} active topic shard(s) (updated ${data.updatedAt || "n/a"}).`;
-      await loadShardByIndex(0);
-    }
+      // Score Section B (Short Answer)
+      const s1Text = document.getElementById("short1").value;
+      const s1 = scoreByKeywords(s1Text, ["liquidity", "shortfall", "overdraft", "bank", "investor", "loan", "working capital", "cash"], 5);
+      totalScore += s1.score;
+      if (s1.score < 4) weakTopics.add("Finance & Accounting");
+      feedbackHTML.push(`
+        <div class="feedback-item ${s1.score >= 4 ? 'correct' : (s1.score >= 2 ? 'partial' : 'wrong')}">
+          <strong>Q6 (Cash Flow Forecast):</strong> ${s1.score} / 5 marks<br/>
+          <small>Examiner look-fors: identifying cash shortfalls in advance, arranging overdrafts/finance, improving liquidity planning for a start-up.</small>
+        </div>
+      `);
 
-    async function loadShardByIndex(index) {
-      const entry = manifestTests[index];
-      if (!entry) return;
-      document.getElementById("reportCard").classList.add("hidden");
-      document.getElementById("submitStatus").textContent = "";
-      document.getElementById("questionsContainer").innerHTML = `<div class="card">Loading ${entry.path}...</div>`;
+      const s2Text = document.getElementById("short2").value;
+      const s2 = scoreByKeywords(s2Text, ["lossy", "lossless", "permanent", "original", "quality", "jpeg", "mp3", "png", "zip", "size"], 5);
+      totalScore += s2.score;
+      if (s2.score < 4) weakTopics.add("Data Representation");
+      feedbackHTML.push(`
+        <div class="feedback-item ${s2.score >= 4 ? 'correct' : (s2.score >= 2 ? 'partial' : 'wrong')}">
+          <strong>Q7 (Compression):</strong> ${s2.score} / 5 marks<br/>
+          <small>Examiner look-fors: lossy permanently removes data (JPEG/MP3); lossless allows exact restoration (PNG/ZIP).</small>
+        </div>
+      `);
 
-      const res = await fetch(entry.path, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Shard HTTP ${res.status} for ${entry.path}`);
-      const shard = await res.json();
+      // Score Section C (Essay AO1–AO4)
+      const l1Text = document.getElementById("long1").value;
+      const l1 = scoreByKeywords(
+        l1Text,
+        ["stock", "automation", "marketing", "cost", "capital", "customer", "reach", "risk", "however", "therefore", "conclusion", "depends"],
+        10
+      );
+      totalScore += l1.score;
+      if (l1.score < 7) weakTopics.add("Operations & Marketing");
+      feedbackHTML.push(`
+        <div class="feedback-item ${l1.score >= 7 ? 'correct' : (l1.score >= 4 ? 'partial' : 'wrong')}">
+          <strong>Q8 (Extended Evaluation):</strong> ${l1.score} / 10 marks<br/>
+          <small>Examiner AO check: To reach Level 4 (8–10 marks), balance both options with context and finish with a justified decision ("however", "depends on...").</small>
+        </div>
+      `);
 
-      activeShard = {
-        ...entry,
-        ...shard,
-        thresholds: shard.thresholds || { a: 0.72, b: 0.62, c: 0.52, d: 0.42, e: 0.32 }
-      };
-      activeShard.questions = (shard.questions || []).map(normalizeQuestion);
-      activeShard.totalMarks =
-        Number(shard.totalMarks) ||
-        activeShard.questions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+      const pct = Math.round((totalScore / 30) * 100);
+      const { grade, pum } = getCambridgeGrade(totalScore);
 
-      renderQuestions();
-      document.getElementById("submitBtn").disabled = activeShard.questions.length === 0;
-    }
+      // Update UI
+      document.getElementById("rawScoreText").textContent = `${totalScore} / 30`;
+      document.getElementById("pctText").textContent = `${pct}%`;
+      document.getElementById("gradeText").textContent = grade;
+      document.getElementById("pumText").textContent = pum;
+      document.getElementById("feedbackContainer").innerHTML = feedbackHTML.join("");
 
-    function renderQuestions() {
-      const container = document.getElementById("questionsContainer");
-      container.innerHTML = "";
-
-      activeShard.questions.forEach((q, idx) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <span class="q-meta">Q${idx + 1} • ${q.type.toUpperCase()} • ${q.ao} • ${q.marks} mark(s)</span>
-          <div><strong>${escapeHtml(q.prompt)}</strong></div>
-          <div id="input_${idx}" style="margin-top:12px;"></div>
-        `;
-        container.appendChild(card);
-
-        const inputBox = card.querySelector(`#input_${idx}`);
-        if (q.type === "mcq" && q.options.length) {
-          q.options.forEach((opt, optIdx) => {
-            const label = document.createElement("label");
-            label.className = "option-row";
-            label.innerHTML = `
-              <input type="radio" name="q_${idx}" value="${optIdx}" />
-              <span>${String.fromCharCode(65 + optIdx)}. ${escapeHtml(opt)}</span>
-            `;
-            inputBox.appendChild(label);
-          });
-        } else {
-          const ta = document.createElement("textarea");
-          ta.id = `ans_${idx}`;
-          ta.placeholder = q.type === "long"
-            ? "Write structured AO1–AO4 points, context, analysis, and a balanced conclusion..."
-            : "Write a concise examiner-style answer...";
-          inputBox.appendChild(ta);
-        }
-      });
-    }
-
-    function scoreQuestion(q, idx) {
-      const maxMarks = Number(q.marks) || 1;
-      if (q.type === "mcq") {
-        const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
-        const chosenIdx = chosen ? Number(chosen.value) : -1;
-        const awarded = chosenIdx === q.correctIndex ? maxMarks : 0;
-        return {
-          id: q.id,
-          ao: q.ao,
-          awarded,
-          maxMarks,
-          feedback: awarded === maxMarks
-            ? "Correct MCQ selection."
-            : `Expected ${String.fromCharCode(65 + Math.max(0, q.correctIndex))}. ${q.options[q.correctIndex] || ""}`
-        };
-      }
-
-      const text = (document.getElementById(`ans_${idx}`)?.value || "").toLowerCase();
-      if (!text.trim()) {
-        return { id: q.id, ao: q.ao, awarded: 0, maxMarks, feedback: "No response entered." };
-      }
-
-      const bands = q.type === "long" && q.rubric.length
-        ? q.rubric
-        : q.keywords.length
-          ? q.keywords
-          : [{ words: ["explain", "because", "therefore", "however"], marks: maxMarks }];
-
-      let awarded = 0;
-      const notes = [];
-      for (const band of bands) {
-        const words = Array.isArray(band.words) ? band.words : [];
-        const hits = words.filter((w) => text.includes(String(w).toLowerCase())).length;
-        const bandMax = Number(band.marks) || 0;
-        if (hits > 0 && bandMax > 0) {
-          const ratio = Math.min(1, hits / Math.max(1, Math.min(2, words.length)));
-          const pts = Math.round(bandMax * ratio * 10) / 10;
-          awarded += pts;
-          if (band.ao) notes.push(`${band.ao}: ${pts}/${bandMax}`);
-        }
-      }
-      awarded = Math.min(maxMarks, Math.round(awarded * 10) / 10);
-      return {
-        id: q.id,
-        ao: q.ao,
-        awarded,
-        maxMarks,
-        feedback: notes.length ? `Keyword/AO match (${notes.join(", ")})` : "Partial credit requires stronger syllabus terminology."
-      };
-    }
-
-    function computeGrade(ratio, thresholds) {
-      if (ratio >= thresholds.a) return "A";
-      if (ratio >= thresholds.b) return "B";
-      if (ratio >= thresholds.c) return "C";
-      if (ratio >= thresholds.d) return "D";
-      if (ratio >= thresholds.e) return "E";
-      return "U";
-    }
-
-    function submitAssessment() {
-      const results = activeShard.questions.map((q, idx) => scoreQuestion(q, idx));
-      const totalAwarded = Math.round(results.reduce((s, r) => s + r.awarded, 0) * 10) / 10;
-      const totalMax = Math.max(1, activeShard.totalMarks);
-      const ratio = totalAwarded / totalMax;
-      const grade = computeGrade(ratio, activeShard.thresholds);
-
-      const candidateName = document.getElementById("candidateName").value.trim() || "Anonymous Student";
-      const candidateEmail = document.getElementById("candidateEmail").value.trim();
-
-      const payload = {
-        submittedAt: new Date().toISOString(),
-        candidateName,
-        candidateEmail,
-        shardId: activeShard.id,
-        subjectCode: activeShard.subjectCode,
-        topic: activeShard.topic,
-        score: totalAwarded,
-        totalMarks: totalMax,
-        percentage: Math.round(ratio * 100),
-        grade
-      };
-
-      const history = JSON.parse(localStorage.getItem("tes_assessments") || "[]");
-      history.unshift(payload);
-      localStorage.setItem("tes_assessments", JSON.stringify(history.slice(0, 50)));
-
-      if (GOOGLE_SHEETS_WEB_APP_URL) {
-        const form = document.getElementById("sheetsForm");
-        form.action = GOOGLE_SHEETS_WEB_APP_URL;
-        document.getElementById("sheetsPayload").value = JSON.stringify(payload);
-        form.submit();
-        document.getElementById("submitStatus").textContent = "Submitted to Google Sheets + saved locally.";
-      } else {
-        document.getElementById("submitStatus").textContent =
-          "Saved locally (set GOOGLE_SHEETS_WEB_APP_URL to post to Google Sheets).";
-      }
-
-      const reportCard = document.getElementById("reportCard");
-      const itemsHtml = activeShard.questions.map((q, i) => {
-        const r = results[i];
+      // Recommend Free Materials
+      if (weakTopics.size === 0) weakTopics.add("Operations & Marketing");
+      document.getElementById("resourceContainer").innerHTML = Array.from(weakTopics).map(t => {
+        const res = FREE_MATERIALS[t];
         return `
-          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--tes-border);">
-            <strong>Q${i + 1} (${r.awarded}/${r.maxMarks} • ${q.ao})</strong>
-            <div class="status">${escapeHtml(r.feedback)}</div>
-            <div style="margin-top:6px;"><strong>Model Answer / Explanation:</strong> ${escapeHtml(q.modelAnswer || q.explanation)}</div>
-            <div style="margin-top:4px;">
-              <a class="resource-link" href="${escapeAttr(q.resource.url)}">Free Material: ${escapeHtml(q.resource.title)}</a>
-            </div>
+          <div class="resource-card">
+            <h4>${res.title}</h4>
+            <p>${res.desc}</p>
+            <a href="${res.url}">Access Free Material &rarr;</a>
           </div>
         `;
       }).join("");
 
-      reportCard.innerHTML = `
-        <div class="report-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div>
-              <h2 style="margin:0;">Examiner Report — ${escapeHtml(candidateName)}</h2>
-              <div class="status">${escapeHtml(activeShard.topic)} (${escapeHtml(activeShard.subjectCode)})</div>
-            </div>
-            <span class="grade-pill">Grade ${grade} • ${totalAwarded}/${totalMax} (${payload.percentage}%)</span>
-          </div>
-          ${itemsHtml}
-        </div>
-      `;
-      reportCard.classList.remove("hidden");
-      reportCard.scrollIntoView({ behavior: "smooth" });
-    }
+      document.getElementById("examForm").style.display = "none";
+      document.getElementById("resultsSection").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      // Send to Google Sheets
+      const statusEl = document.getElementById("sheetStatus");
+      if (GOOGLE_SCRIPT_URL.includes("YOUR_SCRIPT_ID")) {
+        statusEl.textContent = "Note: Link your Google Apps Script URL in the code to save results automatically to Google Sheets.";
+        return;
+      }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    document.getElementById("topicSelect").addEventListener("change", (e) => {
-      loadShardByIndex(Number(e.target.value)).catch((err) => {
-        document.getElementById("questionsContainer").innerHTML = `<div class="card">${escapeHtml(err.message)}</div>`;
-      });
-    });
-    document.getElementById("reloadBtn").addEventListener("click", () => {
-      const idx = Number(document.getElementById("topicSelect").value || 0);
-      loadShardByIndex(idx).catch((err) => {
-        document.getElementById("submitStatus").textContent = err.message;
-      });
-    });
-    document.getElementById("submitBtn").addEventListener("click", submitAssessment);
-
-    loadManifest().catch((err) => {
-      document.getElementById("manifestStatus").textContent = `Error: ${err.message}`;
-      document.getElementById("questionsContainer").innerHTML =
-        `<div class="card">Serve this folder over HTTP/HTTPS (e.g., GitHub Pages or Codespaces Live Server), not <code>file://</code>.</div>`;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            timestamp: new Date().toISOString(),
+            studentName,
+            studentEmail,
+            subject,
+            series,
+            totalScore,
+            percentage: pct,
+            grade,
+            pum,
+            weakTopics: Array.from(weakTopics).join(", ")
+          })
+        });
+        statusEl.textContent = "✓ Submission recorded in Google Sheets.";
+      } catch (err) {
+        statusEl.textContent = "Could not reach Google Sheets (check your Web App URL).";
+      }
     });
   </script>
 </body>
