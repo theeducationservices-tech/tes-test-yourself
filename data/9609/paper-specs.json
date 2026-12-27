@@ -1,10 +1,6 @@
 {
-  "generatedAt": "2026-12-27T00:00:00.000Z",
-  "board": "CAIE",
-  "level": "as_alevel",
-  "code": "9609",
-  "subject": "Business",
-  "syllabusVersion": "2026-2028 (v3, Oct 2026); 2029 update note included",
+  "schemaVersion": "1.0",
+  "generatedFor": "GitHub Pages / Test Yourself Examiner",
   "specs": {
     "CAIE:AS_A_LEVEL:9609:P1": {
       "key": "CAIE:AS_A_LEVEL:9609:P1",
@@ -13,21 +9,33 @@
       "code": "9609",
       "paper": "P1",
       "id": "p1",
-      "label": "Paper 1 — Business Concepts 1",
-      "asLevel": true,
-      "durationMinutes": 75,
+      "label": "Paper 1 \u2014 Business Concepts 1 (40m, 1h15m, No MCQs)",
       "duration": "1h 15m",
       "officialMarks": 40,
-      "questionsProvided": 6,
-      "questionsAttempted": 5,
-      "maxMarksPerMainQuestion": 20,
+      "papersInSession": 1,
+      "maxQuestions": 5,
       "hasCaseStudy": false,
-      "format": "Short answers and essay",
-      "asWeightingPct": 40,
-      "aLevelWeightingPct": 20,
-      "sections": [
-        { "section": "A", "questions": ["Q1", "Q2", "Q3", "Q4"], "compulsory": true, "marksEach": 5, "totalMarks": 20 },
-        { "section": "B", "choices": ["Q5", "Q6"], "chooseCount": 1, "marksEach": 20, "totalMarks": 20 }
+      "mcqCount": 0,
+      "mcqMarks": 0,
+      "shortCount": 4,
+      "shortMarks": 5,
+      "longCount": 1,
+      "longMarks": 20,
+      "practicePaperFile": "./practice-paper-1.json",
+      "altPracticePaperPaths": [
+        "./data/9609/practice-paper-1.json",
+        "./data/practice-paper-1.json",
+        "./practice-paper-1.json"
+      ],
+      "formulas": [
+        "Contribution = Price - Variable Cost",
+        "Break-Even = Fixed Costs / Contribution",
+        "Market Share = (Brand Sales / Total Sales) \u00d7 100"
+      ],
+      "diagramSlots": [
+        "Org Chart",
+        "Product Life Cycle",
+        "Break-Even Sketch"
       ]
     },
     "CAIE:AS_A_LEVEL:9609:P2": {
@@ -37,22 +45,27 @@
       "code": "9609",
       "paper": "P2",
       "id": "p2",
-      "label": "Paper 2 — Business Concepts 2",
-      "asLevel": true,
-      "durationMinutes": 90,
+      "label": "Paper 2 \u2014 Business Concepts 2 (60m, 1h30m, No MCQs)",
       "duration": "1h 30m",
       "officialMarks": 60,
-      "questionsProvided": 2,
-      "questionsAttempted": 2,
-      "maxMarksPerMainQuestion": 30,
+      "papersInSession": 1,
+      "maxQuestions": 3,
       "hasCaseStudy": true,
-      "caseStudyNote": "Two short business scenarios with information and data",
-      "format": "Data response",
-      "asWeightingPct": 60,
-      "aLevelWeightingPct": 30,
-      "sections": [
-        { "question": "Q1", "label": "Scenario 1", "marks": 30 },
-        { "question": "Q2", "label": "Scenario 2", "marks": 30 }
+      "mcqCount": 0,
+      "mcqMarks": 0,
+      "shortCount": 2,
+      "shortMarks": 10,
+      "longCount": 1,
+      "longMarks": 20,
+      "formulas": [
+        "Net Cash Flow = Inflows - Outflows",
+        "Gross Profit Margin = (Gross Profit / Revenue) \u00d7 100",
+        "Acid Test = (Current Assets - Inventory) / Current Liabilities"
+      ],
+      "diagramSlots": [
+        "Cash Flow Table",
+        "Demand/Supply Shift",
+        "Capacity Bar"
       ]
     },
     "CAIE:AS_A_LEVEL:9609:P3": {
@@ -62,25 +75,27 @@
       "code": "9609",
       "paper": "P3",
       "id": "p3",
-      "label": "Paper 3 — Business Decision-Making",
-      "asLevel": false,
-      "durationMinutes": 105,
+      "label": "Paper 3 \u2014 Decision-Making (60m, 1h45m, No MCQs)",
       "duration": "1h 45m",
       "officialMarks": 60,
-      "questionsProvided": 5,
-      "questionsAttempted": 5,
-      "maxMarksPerMainQuestion": 16,
+      "papersInSession": 1,
+      "maxQuestions": 3,
       "hasCaseStudy": true,
-      "caseStudyNote": "One detailed case study",
-      "format": "Case-study questions",
-      "asWeightingPct": null,
-      "aLevelWeightingPct": 30,
-      "questionMarks": [
-        { "question": "Q1", "marks": 8 },
-        { "question": "Q2", "marks": 8 },
-        { "question": "Q3", "marks": 16 },
-        { "question": "Q4", "marks": 16 },
-        { "question": "Q5", "marks": 12 }
+      "mcqCount": 0,
+      "mcqMarks": 0,
+      "shortCount": 2,
+      "shortMarks": 10,
+      "longCount": 1,
+      "longMarks": 20,
+      "formulas": [
+        "ROCE = (Operating Profit / Capital Employed) \u00d7 100",
+        "Gearing = (Non-Current Liabilities / Capital Employed) \u00d7 100",
+        "ARR = (Avg Annual Profit / Initial Outlay) \u00d7 100"
+      ],
+      "diagramSlots": [
+        "Critical Path Network",
+        "Decision Tree",
+        "Ansoff Matrix"
       ]
     },
     "CAIE:AS_A_LEVEL:9609:P4": {
@@ -90,22 +105,112 @@
       "code": "9609",
       "paper": "P4",
       "id": "p4",
-      "label": "Paper 4 — Business Strategy",
-      "asLevel": false,
-      "durationMinutes": 75,
+      "label": "Paper 4 \u2014 Business Strategy (40m, 1h15m, No MCQs)",
       "duration": "1h 15m",
       "officialMarks": 40,
-      "questionsProvided": 2,
-      "questionsAttempted": 2,
-      "maxMarksPerMainQuestion": 20,
+      "papersInSession": 1,
+      "maxQuestions": 2,
       "hasCaseStudy": true,
-      "caseStudyNote": "One detailed business case study (typically in a separate insert)",
-      "format": "Extended essays",
-      "asWeightingPct": null,
-      "aLevelWeightingPct": 20,
-      "questionMarks": [
-        { "question": "Q1", "marks": 20 },
-        { "question": "Q2", "marks": 20 }
+      "mcqCount": 0,
+      "mcqMarks": 0,
+      "shortCount": 0,
+      "shortMarks": 0,
+      "longCount": 2,
+      "longMarks": 20,
+      "formulas": [
+        "NPV = \u03a3 [CF_t / (1 + r)^t] - Initial Investment",
+        "Payback = Full Years + (Remaining / Next Year CF)"
+      ],
+      "diagramSlots": [
+        "SWOT / PEST Matrix",
+        "Porter's Five Forces",
+        "Force Field"
+      ]
+    }
+  },
+  "banks": {
+    "CAIE:AS_A_LEVEL:9609:P1": {
+      "sourceFile": "practice-paper-1.json",
+      "shortQ": [
+        {
+          "topic": "Business Objectives & Stakeholders",
+          "marks": 5,
+          "q": "Explain two reasons why an enterprise may revise its mission statement after expanding into international markets.",
+          "keywords": [
+            "stakeholder",
+            "alignment",
+            "international",
+            "strategy",
+            "culture",
+            "direction",
+            "objectives"
+          ],
+          "hint": "Reference stakeholder expectations, cross-border alignment, and strategic direction."
+        },
+        {
+          "topic": "Marketing Mix & Pricing",
+          "marks": 5,
+          "q": "Outline two factors a marketing manager should consider before adopting penetration pricing for a new product.",
+          "keywords": [
+            "elasticity",
+            "competitor",
+            "margin",
+            "volume",
+            "brand",
+            "cost",
+            "retaliation"
+          ],
+          "hint": "Cover price elasticity, unit-cost coverage, and competitor retaliation."
+        },
+        {
+          "topic": "Operations & Quality",
+          "marks": 5,
+          "q": "Explain two limitations of relying solely on final inspection to maintain product quality.",
+          "keywords": [
+            "waste",
+            "scrap",
+            "rework",
+            "cost",
+            "defect",
+            "prevent",
+            "customer"
+          ],
+          "hint": "Address post-production waste, higher unit costs, and late defect detection."
+        },
+        {
+          "topic": "Finance & Cash Flow",
+          "marks": 5,
+          "q": "Distinguish between working capital and profit for a manufacturing business.",
+          "keywords": [
+            "liquidity",
+            "cash",
+            "inventory",
+            "receivables",
+            "payables",
+            "accruals",
+            "solvency"
+          ],
+          "hint": "Contrast liquidity/timing (inflows vs outflows) with accounting revenue minus expenses."
+        }
+      ],
+      "longQ": [
+        {
+          "topic": "Strategic Decision-Making",
+          "marks": 20,
+          "q": "Evaluate whether a medium-sized firm should prioritise vertical integration or strategic alliances to secure its supply chain.",
+          "keywords": [
+            "integration",
+            "alliance",
+            "control",
+            "capital",
+            "risk",
+            "flexibility",
+            "however",
+            "depends",
+            "conclusion"
+          ],
+          "hint": "Structure AO1-AO4: define both routes, weigh capital/control trade-offs, and give a justified recommendation."
+        }
       ]
     }
   }
