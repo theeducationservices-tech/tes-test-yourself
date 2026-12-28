@@ -1153,6 +1153,10 @@
     let activePaper = { mcqs: [], shorts: [], longs: [], totalMarks: 0 };
 
     function renderPaper(reasonLabel = "Fresh Load") {
+      if (subjectSelect?.value === "cam_9609" && paperModeSelect?.value === "p1" && window.activeVariantAPaper) {
+  renderVariantAPaper(window.activeVariantAPaper, reasonLabel);
+  return;
+}
       activeSeed = generateFreshSeed(reasonLabel.replace(/[^A-Z0-9]/gi, "").slice(0, 5).toUpperCase() || "GEN");
       const rng = createRng(activeSeed);
 
